@@ -4,13 +4,14 @@ import starlight from '@astrojs/starlight';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://loom.dev',
+  site: 'https://muhammadfisabilillah.github.io',
+  base: '/loom-website',
   integrations: [
     starlight({
       title: 'Loom',
       description: 'The context graph for coding agents.',
       logo: { src: './src/assets/logo.svg', replacesFavicon: false },
-      favicon: './src/assets/favicon.svg',
+      favicon: '/favicon.svg',
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/muhammadfisabilillah/loom-memory' }],
       customCss: ['./src/styles/custom.css'],
       sidebar: [
@@ -41,3 +42,4 @@ export default defineConfig({
     }),
   ],
 });
+

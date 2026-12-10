@@ -1,10 +1,7 @@
 ---
 title: Introduction
 description: What Loom is, what it is not, and who it helps.
-template: splash
 ---
-
-import LinkCard from '@components/LinkCard.astro';
 
 Loom is an open-source **context graph for coding agents**. It connects the parts of your project: files, code symbols, notes, topics, and saved memories. Instead of matching keywords, agents and humans can follow relationships to find context that belongs together.
 
@@ -29,10 +26,10 @@ Loom is an open-source **context graph for coding agents**. It connects the part
 - **Teams** who want project knowledge to persist beyond a single conversation.
 - **Anyone exploring a codebase** who wants to see how parts connect, visually.
 
-<div class="cta-links">
-  <LinkCard title="Quickstart" href="/quickstart/" description="Install Loom, run setup, connect an agent." />
-  <LinkCard title="CLI reference" href="/reference/cli/" description="Every command with examples." />
-</div>
+## Next steps
+
+- [Quickstart](/loom-website/quickstart/): install Loom, run setup, connect an agent.
+- [CLI reference](/loom-website/reference/cli/): every command with examples.
 
 ## Needs verification
 

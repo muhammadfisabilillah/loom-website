@@ -24,7 +24,7 @@ Verify it is available:
 loom --help
 ```
 
-If `loom` is not found, see [Troubleshooting: PATH issues](/reference/troubleshooting/#loom-command-not-found-path-issues).
+If `loom` is not found, see [Troubleshooting: PATH issues](/loom-website/reference/troubleshooting/#loom-command-not-found-path-issues).
 
 ## 2. Set up your project
 
@@ -48,7 +48,7 @@ Launch the Loom web UI to explore the graph:
 loom ui
 ```
 
-Then open the URL it prints (by default a local address) in your browser. See [Web UI](/guides/web-ui/) for a tour.
+Then open the URL it prints (by default a local address) in your browser. See [Web UI](/loom-website/guides/web-ui/) for a tour.
 
 ## 4. Connect an MCP client
 
@@ -58,7 +58,7 @@ Because `loom setup` registered the MCP server, a compatible coding agent can us
 2. Find the Loom entry created by `loom setup`, or add it pointing at the local Loom server.
 3. Restart or reload the client, then check that Loom tools appear.
 
-See [MCP integration](/guides/mcp/) for details on what agents can do through Loom.
+See [MCP integration](/loom-website/guides/mcp/) for details on what agents can do through Loom.
 
 ## 5. Try it
 
@@ -72,9 +72,9 @@ Or explore the same graph by hand in the web UI.
 
 ## Next steps
 
-- [CLI reference](/reference/cli/) for every command.
-- [Concepts](/guides/concepts/) for how the graph, nodes, and store work.
-- [Troubleshooting](/reference/troubleshooting/) when something does not work.
+- [CLI reference](/loom-website/reference/cli/) for every command.
+- [Concepts](/loom-website/guides/concepts/) for how the graph, nodes, and store work.
+- [Troubleshooting](/loom-website/reference/troubleshooting/) when something does not work.
 
 ## Needs verification
 
