@@ -1,4 +1,4 @@
----
+﻿---
 title: Introduction
 description: What Loom is, what it is not, and who it helps.
 ---
@@ -28,8 +28,8 @@ Loom is an open-source **context graph for coding agents**. It connects the part
 
 ## Next steps
 
-- [Quickstart](/loom-website/quickstart/): install Loom, run setup, connect an agent.
-- [CLI reference](/loom-website/reference/cli/): every command with examples.
+- [Quickstart](/quickstart/): install Loom, run setup, connect an agent.
+- [CLI reference](/reference/cli/): every command with examples.
 
 ## Needs verification
 

@@ -4,8 +4,7 @@ import starlight from '@astrojs/starlight';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://muhammadfisabilillah.github.io',
-  base: '/loom-website',
+  site: 'https://loom-website-ten.vercel.app',
   integrations: [
     starlight({
       title: 'Loom',
