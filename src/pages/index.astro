@@ -1,0 +1,266 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import uiMockup from '../assets/ui-mockup.svg';
+---
+<BaseLayout>
+  <section class="hero">
+    <div class="container hero-inner">
+      <span class="hero-badge">Open source · Local-first</span>
+      <h1>Give coding agents a map of your project.</h1>
+      <p class="hero-sub">
+        Loom connects files, notes, and memories into a context graph, so agents find related
+        context across sessions instead of starting from zero every time.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="/quickstart/">Get started</a>
+        <a class="btn btn-ghost" href="/">Explore the docs</a>
+      </div>
+      <figure class="hero-preview">
+        <img src={uiMockup.src} alt="Illustrative mockup of the Loom web UI: a connected graph of files, symbols, notes, and memories with a search panel and selection summary" width="960" height="600" loading="eager" fetchpriority="high" />
+        <figcaption>Illustrative mockup of the Loom graph view. The real UI ships with the project.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="how-it-works">
+    <div class="container">
+      <span class="kicker">How it works</span>
+      <h2>Three steps to connected context.</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <h3>Set up a project</h3>
+          <p>Run <code>loom setup</code> in your repository. Loom creates a project-local store and ingests your source.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <h3>Build the context graph</h3>
+          <p>Files, code symbols, notes, and topics become nodes, connected by the relationships between them.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <h3>Let agents retrieve context</h3>
+          <p>Through MCP, a compatible agent searches and traverses the graph, pulling in what relates to the task.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="product">
+    <div class="container">
+      <span class="kicker">What you get</span>
+      <h2>One graph. Four ways it helps.</h2>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7 7.5l3.5 8M17 7.5l-3.5 8M7.5 6h9"/></svg>
+          </div>
+          <h3>Connected project context</h3>
+          <p>Files and code symbols link to the notes and topics around them. Ask about one thing and see what it touches.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a4 4 0 0 0-4 4v1a4 4 0 0 0 0 8v1a4 4 0 0 0 8 0v-1a4 4 0 0 0 0-8V7a4 4 0 0 0-4-4z"/><path d="M8 8h8M8 16h8"/></svg>
+          </div>
+          <h3>Persistent project memories</h3>
+          <p>Save decisions, findings, and facts about your project. They stay in the store and come back when relevant.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="17" r="2.5"/><circle cx="19" cy="17" r="2.5"/><circle cx="12" cy="12" r="2"/><path d="M12 7.5V10M10 13.5 6.5 15.5M14 13.5l3.5 2"/></svg>
+          </div>
+          <h3>Visual graph exploration</h3>
+          <p>A web UI shows the graph as it is: nodes, edges, and paths. Select a node and see what connects to it.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg>
+          </div>
+          <h3>MCP integration</h3>
+          <p><code>loom setup</code> registers Loom as an MCP server. Compatible coding agents can search, remember, and retrieve context through tools.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <span class="kicker">Why not just search?</span>
+      <h2>Keyword search finds text. Loom follows relationships.</h2>
+      <p class="lead">
+        Search is great at finding where a word appears. Loom adds the layer above it: what a file
+        relates to, which notes mention it, and what you already figured out about it.
+      </p>
+      <table class="compare">
+        <thead>
+          <tr><th scope="col">Question</th><th scope="col">Keyword search</th><th scope="col">Loom</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Where is this string used?</td><td>Yes, its strength</td><td>Indexed files and symbols</td></tr>
+          <tr><td>What relates to this file?</td><td>Only if the words match</td><td>Graph edges: notes, topics, linked symbols</td></tr>
+          <tr><td>What did a previous session figure out?</td><td>Lost in scrollback</td><td>Saved memories, linked to what they are about</td></tr>
+          <tr><td>Can an agent query it directly?</td><td>Depends on the tool</td><td>Yes, through MCP tools</td></tr>
+        </tbody>
+      </table>
+      <p class="fine-print">
+        Loom is not a full call-graph analyzer and it does not edit code for you. It is a context
+        layer that helps agents and humans see how a project connects.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="quickstart">
+    <div class="container quickstart-grid">
+      <div>
+        <span class="kicker">Quickstart</span>
+        <h2>Set up Loom in your project.</h2>
+        <p class="lead">
+          Prerequisites: Python and a supported project. One command creates the local store,
+          ingests the project, and registers MCP for compatible agents.
+        </p>
+        <p><a class="text-link" href="/quickstart/">Read the full quickstart →</a></p>
+      </div>
+      <div>
+        <div class="cmd">
+          <span class="cmd-label">install</span>
+          <code>pip install loom</code>
+          <button class="copy-btn" data-copy aria-label="Copy install command"><span class="copy-label">Copy</span></button>
+        </div>
+        <div class="cmd">
+          <span class="cmd-label">setup</span>
+          <code>loom setup</code>
+          <button class="copy-btn" data-copy aria-label="Copy setup command"><span class="copy-label">Copy</span></button>
+        </div>
+        <p class="fine-print">
+          Commands follow the Loom CLI. See the
+          <a href="/reference/cli/">CLI reference</a> for details and the
+          <a href="/reference/troubleshooting/">troubleshooting guide</a> if something does not work.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt cta-section">
+    <div class="container cta-inner">
+      <h2>Map your project once. Reuse it in every session.</h2>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="/quickstart/">Get started</a>
+        <a class="btn btn-ghost" href="https://github.com/loom" rel="noopener">View on GitHub</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 5.5rem 0 3.5rem;
+    text-align: center;
+    background:
+      radial-gradient(60% 40% at 50% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent),
+      var(--bg);
+  }
+  .hero-badge {
+    display: inline-block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.35rem 1rem;
+    margin-bottom: 1.5rem;
+    background: var(--surface);
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    margin: 0 auto 1.25rem;
+    max-width: 18ch;
+  }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 1.15rem;
+    max-width: 56ch;
+    margin: 0 auto 2.25rem;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .hero-preview {
+    margin: 3.5rem auto 0;
+    max-width: 960px;
+  }
+  .hero-preview img {
+    width: 100%;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.55);
+  }
+  .hero-preview figcaption {
+    font-size: 0.8rem;
+    color: var(--faint);
+    margin-top: 0.9rem;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .step-num {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.9rem;
+  }
+  .step h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.1rem;
+  }
+  .step p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin: 0;
+  }
+  .fine-print {
+    color: var(--faint);
+    font-size: 0.85rem;
+    margin-top: 1.25rem;
+  }
+  .compare {
+    margin-top: 2rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+  }
+  .quickstart-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .text-link {
+    font-weight: 600;
+  }
+  .cta-section {
+    text-align: center;
+  }
+  .cta-inner h2 {
+    max-width: 24ch;
+    margin: 0 auto 1.75rem;
+  }
+  @media (max-width: 800px) {
+    .quickstart-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

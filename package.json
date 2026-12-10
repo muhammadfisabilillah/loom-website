@@ -1,0 +1,21 @@
+{
+  "name": "loom-website",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.2",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@pagefind/default-ui": "^1.6.0",
+    "pagefind": "^1.6.0"
+  }
+}

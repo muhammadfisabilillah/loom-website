@@ -1,0 +1,105 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = 'Loom · The context graph for coding agents',
+  description =
+    'Loom connects your project files, notes, and memories into a context graph, so coding agents find related context across sessions.',
+} = Astro.props;
+const { pathname } = Astro.url;
+const isHome = pathname === '/' || pathname === '';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark light" />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="Loom home">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="var(--surface-2)"/>
+            <g stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" opacity=".5">
+              <path d="M32 14v36"/>
+              <path d="M15 22l34 20"/>
+              <path d="M49 22L15 42"/>
+            </g>
+            <g fill="var(--accent)">
+              <circle cx="32" cy="14" r="4.5"/><circle cx="15" cy="22" r="4.5"/>
+              <circle cx="49" cy="22" r="4.5"/><circle cx="15" cy="42" r="4.5"/>
+              <circle cx="49" cy="42" r="4.5"/>
+            </g>
+            <circle cx="32" cy="50" r="6" fill="var(--accent-2)"/>
+          </svg>
+          <span>Loom</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="/#product">Product</a>
+          <a href="/quickstart/">Docs</a>
+          <a href="https://github.com/loom" rel="noopener">GitHub</a>
+        </nav>
+        <a class="btn btn-primary btn-sm header-cta" href="/quickstart/">Get started</a>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <span class="footer-logo">Loom</span>
+          <p>The context graph for coding agents.</p>
+        </div>
+        <div>
+          <h3>Product</h3>
+          <a href="/#product">Features</a>
+          <a href="/#how-it-works">How it works</a>
+          <a href="/#quickstart">Quickstart</a>
+        </div>
+        <div>
+          <h3>Docs</h3>
+          <a href="/introduction/">Introduction</a>
+          <a href="/quickstart/">Quickstart</a>
+          <a href="/reference/cli/">CLI reference</a>
+        </div>
+        <div>
+          <h3>Project</h3>
+          <a href="https://github.com/loom" rel="noopener">GitHub</a>
+          <a href="/faq/">FAQ</a>
+        </div>
+      </div>
+      <div class="container footer-base">
+        <p>Open source. Local-first by design.</p>
+      </div>
+    </footer>
+    <script>
+      // Copy buttons for quickstart commands
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const target = btn.closest('.cmd')?.querySelector('code');
+          if (!target) return;
+          try {
+            await navigator.clipboard.writeText(target.textContent?.trim() || '');
+            const label = btn.querySelector('.copy-label');
+            if (label) {
+              const old = label.textContent;
+              label.textContent = 'Copied';
+              setTimeout(() => (label.textContent = old), 1500);
+            }
+          } catch {}
+        });
+      });
+    </script>
+  </body>
+</html>
+import '../styles/global.css';

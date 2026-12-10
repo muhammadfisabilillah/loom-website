@@ -1,0 +1,42 @@
+/* Starlight theme aligned with the Loom marketing site */
+
+:root {
+  --sl-color-bg: #0c0f14;
+  --sl-color-bg-nav: #12161e;
+  --sl-color-bg-sidebar: #0c0f14;
+  --sl-color-bg-accent: #1a2130;
+  --sl-color-text: #e6ebf4;
+  --sl-color-text-accent: #7aa2f7;
+  --sl-color-text-muted: #8a93a6;
+  --sl-color-border: #242b38;
+  --sl-color-accent: #7aa2f7;
+  --sl-color-accent-high: #a8c6ff;
+  --sl-color-accent-low: #1a2130;
+  --sl-font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --sl-font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --sl-color-bg: #f7f8fb;
+    --sl-color-bg-nav: #ffffff;
+    --sl-color-bg-sidebar: #f7f8fb;
+    --sl-color-bg-accent: #eef1f7;
+    --sl-color-text: #1a2130;
+    --sl-color-text-accent: #3d63c8;
+    --sl-color-text-muted: #5b6478;
+    --sl-color-border: #dde3ee;
+    --sl-color-accent: #3d63c8;
+    --sl-color-accent-high: #2c4da8;
+    --sl-color-accent-low: #eef1f7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
