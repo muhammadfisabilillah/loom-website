@@ -5,23 +5,46 @@ import uiMockup from '../assets/ui-mockup.svg';
 <BaseLayout>
   <section class="hero">
     <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-grid" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="container hero-inner">
-      <span class="hero-badge">Open source · Local-first</span>
-      <h1>Give coding agents a map of your project.</h1>
-      <p class="hero-sub">
-        Loom connects files, notes, and memories into a context graph, so agents find related
-        context across sessions instead of starting from zero every time.
-      </p>
+      <div class="hero-index" aria-hidden="true">
+        <span>001 / CONTEXT GRAPH</span>
+        <span>FILES · SYMBOLS · NOTES · MEMORIES</span>
+        <span>INGEST → CONNECT → RETRIEVE</span>
+      </div>
+      <div class="hero-main">
+        <div class="hero-intro">
+          <p class="eyebrow">CONTEXT GRAPH FOR CODING AGENTS.</p>
+          <h1>LOOM</h1>
+        </div>
+        <div class="intro-side">
+          <p>Give coding agents a map of your project.</p>
+          <p class="hero-sub">
+            Files, notes, and memories become a connected graph, so agents find related
+            context across sessions instead of starting from zero every time.
+          </p>
+        </div>
+      </div>
       <div class="hero-cta">
         <a class="btn btn-primary" href="/quickstart/">Get started</a>
-        <a class="btn btn-ghost" href="/">Explore the docs</a>
+        <a class="btn btn-ghost" href="/introduction/">Explore the docs</a>
+      </div>
+      <span class="hero-ticks" aria-hidden="true">
+        <i class="long"></i><i></i><i></i><i></i><i></i><i class="long"></i><i></i><i></i><i></i><i></i><i class="long"></i>
+      </span>
+      <div class="hero-rule">
+        <span>FRAME FOR THE CONTEXT.</span>
+        <a class="explore" href="#how-it-works">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a>
       </div>
       <figure class="hero-preview" data-tilt-wrap>
         <div class="tilt-card" data-tilt>
           <img src={uiMockup.src} alt="Illustrative mockup of the Loom web UI: a connected graph of files, symbols, notes, and memories with a search panel and selection summary" width="960" height="600" loading="eager" fetchpriority="high" />
           <div class="tilt-glow" aria-hidden="true"></div>
         </div>
-        <figcaption>Illustrative mockup of the Loom graph view. The real UI ships with the project.</figcaption>
+        <figcaption>
+          <span>FIG. 01 — GRAPH VIEW / ILLUSTRATIVE</span>
+          <span>THE REAL UI SHIPS WITH THE PROJECT</span>
+        </figcaption>
       </figure>
     </div>
   </section>
@@ -201,8 +224,7 @@ if (revealEls.length) {
 <style>
   .hero {
     position: relative;
-    padding: 5.5rem 0 3.5rem;
-    text-align: center;
+    padding: 4rem 0 3.5rem;
     background:
       radial-gradient(60% 40% at 50% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent),
       var(--bg);
@@ -214,40 +236,113 @@ if (revealEls.length) {
     width: 100%;
     height: 100%;
     pointer-events: none;
+    opacity: 0.55;
   }
   .hero-inner {
     position: relative;
     z-index: 1;
   }
-  .hero-badge {
-    display: inline-block;
-    font-size: 0.85rem;
-    color: var(--muted);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 0.35rem 1rem;
-    margin-bottom: 1.5rem;
-    background: var(--surface);
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    pointer-events: none;
+  }
+  .hero-grid span {
+    border-left: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  }
+  .hero-grid span:last-child {
+    border-right: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  }
+  .hero-index {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--faint);
+    text-transform: uppercase;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 3.5rem;
+  }
+  .hero-main {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 3rem;
+    align-items: end;
+    text-align: left;
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 1rem;
   }
   .hero h1 {
-    font-size: clamp(2.4rem, 6vw, 4rem);
-    margin: 0 auto 1.25rem;
-    max-width: 18ch;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: clamp(4rem, 13vw, 10rem);
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    margin: 0;
+    color: var(--text);
+  }
+  .intro-side p {
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin: 0 0 0.75rem;
+    text-wrap: balance;
   }
   .hero-sub {
     color: var(--muted);
-    font-size: 1.15rem;
-    max-width: 56ch;
-    margin: 0 auto 2.25rem;
+    font-size: 1rem !important;
+    font-weight: 400 !important;
+    max-width: 46ch;
   }
   .hero-cta {
     display: flex;
     gap: 1rem;
-    justify-content: center;
+    justify-content: flex-start;
     flex-wrap: wrap;
+    margin-top: 2.5rem;
+  }
+  .hero-ticks {
+    display: flex;
+    justify-content: space-between;
+    margin: 3.5rem 0 0.75rem;
+  }
+  .hero-ticks i {
+    display: block;
+    width: 1px;
+    height: 8px;
+    background: var(--border);
+  }
+  .hero-ticks i.long {
+    height: 14px;
+    background: var(--faint);
+  }
+  .hero-rule {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 3rem;
+  }
+  .explore {
+    color: var(--accent);
   }
   .hero-preview {
-    margin: 3.5rem auto 0;
+    margin: 0 auto;
     max-width: 960px;
     perspective: 1200px;
   }
@@ -259,7 +354,7 @@ if (revealEls.length) {
   }
   .tilt-card img {
     width: 100%;
-    border-radius: 16px;
+    border-radius: 8px;
     border: 1px solid var(--border);
     box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.55);
     display: block;
@@ -267,7 +362,7 @@ if (revealEls.length) {
   .tilt-glow {
     position: absolute;
     inset: 0;
-    border-radius: 16px;
+    border-radius: 8px;
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.3s ease;
@@ -278,9 +373,32 @@ if (revealEls.length) {
     opacity: 1;
   }
   .hero-preview figcaption {
-    font-size: 0.8rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--faint);
     margin-top: 0.9rem;
+  }
+  @media (max-width: 800px) {
+    .hero-index {
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .hero-main {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .hero-rule {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .hero-preview figcaption {
+      flex-direction: column;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .tilt-card {
@@ -314,10 +432,13 @@ if (revealEls.length) {
     place-items: center;
     width: 34px;
     height: 34px;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--accent) 16%, transparent);
+    border-radius: 0;
+    border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
     color: var(--accent);
-    font-weight: 700;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 500;
     margin-bottom: 0.9rem;
   }
   .step h3 {

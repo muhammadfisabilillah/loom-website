@@ -13,8 +13,8 @@
   --accent-2: #9ece6a;
   --warning: #e0af68;
   --radius: 12px;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+  --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
 }
 
 @media (prefers-color-scheme: light) {
@@ -208,12 +208,18 @@ a:hover {
 
 .kicker {
   display: inline-block;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent);
   margin-bottom: 0.75rem;
+}
+
+.kicker::before {
+  content: '/ ';
+  color: var(--faint);
 }
 
 h1,
@@ -224,6 +230,7 @@ h3 {
 }
 
 h2 {
+  font-family: var(--font-sans);
   font-size: clamp(1.6rem, 3.5vw, 2.2rem);
   margin: 0 0 0.75rem;
   background: linear-gradient(120deg, var(--text) 55%, var(--accent));
@@ -347,8 +354,11 @@ h2 {
 
 .compare th {
   color: var(--muted);
-  font-weight: 600;
-  font-size: 0.85rem;
+  font-weight: 500;
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 /* Footer */
