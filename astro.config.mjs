@@ -11,7 +11,7 @@ export default defineConfig({
       description: 'The context graph for coding agents.',
       logo: { src: './src/assets/logo.svg', replacesFavicon: false },
       favicon: './src/assets/favicon.svg',
-      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/loom' }],
+      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/muhammadfisabilillah/loom-memory' }],
       customCss: ['./src/styles/custom.css'],
       sidebar: [
         {

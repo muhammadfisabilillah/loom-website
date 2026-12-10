@@ -36,4 +36,4 @@ The store is selected per project directory. Make sure you run commands from the
 
 ## Still stuck?
 
-Search the [GitHub repository](https://github.com/loom) for open issues, or open a new one with your OS, Python version, and the command output.
+Search the [GitHub repository](https://github.com/muhammadfisabilillah/loom-memory) for open issues, or open a new one with your OS, Python version, and the command output.

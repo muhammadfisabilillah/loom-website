@@ -36,5 +36,4 @@ Loom is an open-source **context graph for coding agents**. It connects the part
 
 ## Needs verification
 
-- The GitHub URL used across this site (`https://github.com/loom`) is a placeholder pending the canonical repository URL. Confirm before publishing.
 - `pip install loom` matches the documented install path, but the exact package name on PyPI should be confirmed against the release.
