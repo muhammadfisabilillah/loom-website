@@ -164,17 +164,20 @@ a:hover {
   padding: 0.75rem 1.4rem;
   font-size: 1rem;
   border: 1px solid transparent;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.2s ease, transform 0.15s ease;
 }
 
 .btn-primary {
   background: var(--accent);
   color: #0c0f14;
+  box-shadow: 0 8px 24px -10px color-mix(in srgb, var(--accent) 70%, transparent);
 }
 
 .btn-primary:hover {
   background: var(--accent-strong);
   color: #0c0f14;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px -10px color-mix(in srgb, var(--accent) 80%, transparent);
 }
 
 .btn-ghost {
@@ -223,6 +226,11 @@ h3 {
 h2 {
   font-size: clamp(1.6rem, 3.5vw, 2.2rem);
   margin: 0 0 0.75rem;
+  background: linear-gradient(120deg, var(--text) 55%, var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill: transparent;
+  color: transparent;
 }
 
 .lead {
@@ -243,6 +251,13 @@ h2 {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.5rem;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  box-shadow: 0 16px 40px -18px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 .card h3 {
@@ -276,6 +291,12 @@ h2 {
   border-radius: 10px;
   padding: 0.8rem 1rem;
   margin: 0.6rem 0;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cmd:hover {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  box-shadow: 0 8px 24px -14px color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
 .cmd code {

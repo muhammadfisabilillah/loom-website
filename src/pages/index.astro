@@ -4,6 +4,7 @@ import uiMockup from '../assets/ui-mockup.svg';
 ---
 <BaseLayout>
   <section class="hero">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
     <div class="container hero-inner">
       <span class="hero-badge">Open source · Local-first</span>
       <h1>Give coding agents a map of your project.</h1>
@@ -15,8 +16,11 @@ import uiMockup from '../assets/ui-mockup.svg';
         <a class="btn btn-primary" href="/quickstart/">Get started</a>
         <a class="btn btn-ghost" href="/">Explore the docs</a>
       </div>
-      <figure class="hero-preview">
-        <img src={uiMockup.src} alt="Illustrative mockup of the Loom web UI: a connected graph of files, symbols, notes, and memories with a search panel and selection summary" width="960" height="600" loading="eager" fetchpriority="high" />
+      <figure class="hero-preview" data-tilt-wrap>
+        <div class="tilt-card" data-tilt>
+          <img src={uiMockup.src} alt="Illustrative mockup of the Loom web UI: a connected graph of files, symbols, notes, and memories with a search panel and selection summary" width="960" height="600" loading="eager" fetchpriority="high" />
+          <div class="tilt-glow" aria-hidden="true"></div>
+        </div>
         <figcaption>Illustrative mockup of the Loom graph view. The real UI ships with the project.</figcaption>
       </figure>
     </div>
@@ -24,20 +28,20 @@ import uiMockup from '../assets/ui-mockup.svg';
 
   <section class="section section-alt" id="how-it-works">
     <div class="container">
-      <span class="kicker">How it works</span>
-      <h2>Three steps to connected context.</h2>
+      <span class="kicker" data-reveal>How it works</span>
+      <h2 data-reveal>Three steps to connected context.</h2>
       <div class="steps">
-        <div class="step">
+        <div class="step" data-reveal>
           <span class="step-num">1</span>
           <h3>Set up a project</h3>
           <p>Run <code>loom setup</code> in your repository. Loom creates a project-local store and ingests your source.</p>
         </div>
-        <div class="step">
+        <div class="step" data-reveal>
           <span class="step-num">2</span>
           <h3>Build the context graph</h3>
           <p>Files, code symbols, notes, and topics become nodes, connected by the relationships between them.</p>
         </div>
-        <div class="step">
+        <div class="step" data-reveal>
           <span class="step-num">3</span>
           <h3>Let agents retrieve context</h3>
           <p>Through MCP, a compatible agent searches and traverses the graph, pulling in what relates to the task.</p>
@@ -48,31 +52,31 @@ import uiMockup from '../assets/ui-mockup.svg';
 
   <section class="section" id="product">
     <div class="container">
-      <span class="kicker">What you get</span>
-      <h2>One graph. Four ways it helps.</h2>
+      <span class="kicker" data-reveal>What you get</span>
+      <h2 data-reveal>One graph. Four ways it helps.</h2>
       <div class="card-grid">
-        <div class="card">
+        <div class="card" data-reveal>
           <div class="card-icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7 7.5l3.5 8M17 7.5l-3.5 8M7.5 6h9"/></svg>
           </div>
           <h3>Connected project context</h3>
           <p>Files and code symbols link to the notes and topics around them. Ask about one thing and see what it touches.</p>
         </div>
-        <div class="card">
+        <div class="card" data-reveal>
           <div class="card-icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a4 4 0 0 0-4 4v1a4 4 0 0 0 0 8v1a4 4 0 0 0 8 0v-1a4 4 0 0 0 0-8V7a4 4 0 0 0-4-4z"/><path d="M8 8h8M8 16h8"/></svg>
           </div>
           <h3>Persistent project memories</h3>
           <p>Save decisions, findings, and facts about your project. They stay in the store and come back when relevant.</p>
         </div>
-        <div class="card">
+        <div class="card" data-reveal>
           <div class="card-icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="17" r="2.5"/><circle cx="19" cy="17" r="2.5"/><circle cx="12" cy="12" r="2"/><path d="M12 7.5V10M10 13.5 6.5 15.5M14 13.5l3.5 2"/></svg>
           </div>
           <h3>Visual graph exploration</h3>
           <p>A web UI shows the graph as it is: nodes, edges, and paths. Select a node and see what connects to it.</p>
         </div>
-        <div class="card">
+        <div class="card" data-reveal>
           <div class="card-icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg>
           </div>
@@ -85,13 +89,13 @@ import uiMockup from '../assets/ui-mockup.svg';
 
   <section class="section section-alt">
     <div class="container">
-      <span class="kicker">Why not just search?</span>
-      <h2>Keyword search finds text. Loom follows relationships.</h2>
-      <p class="lead">
+      <span class="kicker" data-reveal>Why not just search?</span>
+      <h2 data-reveal>Keyword search finds text. Loom follows relationships.</h2>
+      <p class="lead" data-reveal>
         Search is great at finding where a word appears. Loom adds the layer above it: what a file
         relates to, which notes mention it, and what you already figured out about it.
       </p>
-      <table class="compare">
+      <table class="compare" data-reveal>
         <thead>
           <tr><th scope="col">Question</th><th scope="col">Keyword search</th><th scope="col">Loom</th></tr>
         </thead>
@@ -112,9 +116,9 @@ import uiMockup from '../assets/ui-mockup.svg';
   <section class="section" id="quickstart">
     <div class="container quickstart-grid">
       <div>
-        <span class="kicker">Quickstart</span>
-        <h2>Set up Loom in your project.</h2>
-        <p class="lead">
+        <span class="kicker" data-reveal>Quickstart</span>
+        <h2 data-reveal>Set up Loom in your project.</h2>
+        <p class="lead" data-reveal>
           Prerequisites: Python and a supported project. One command creates the local store,
           ingests the project, and registers MCP for compatible agents.
         </p>
@@ -142,7 +146,7 @@ import uiMockup from '../assets/ui-mockup.svg';
 
   <section class="section section-alt cta-section">
     <div class="container cta-inner">
-      <h2>Map your project once. Reuse it in every session.</h2>
+      <h2 data-reveal>Map your project once. Reuse it in every session.</h2>
       <div class="hero-cta">
         <a class="btn btn-primary" href="/quickstart/">Get started</a>
         <a class="btn btn-ghost" href="https://github.com/loom" rel="noopener">View on GitHub</a>
@@ -151,13 +155,69 @@ import uiMockup from '../assets/ui-mockup.svg';
   </section>
 </BaseLayout>
 
+<script>
+import { initGraphCanvas } from '../scripts/graph-canvas.js';
+
+const canvas = document.querySelector('.hero-canvas');
+if (canvas) initGraphCanvas(canvas);
+
+// 3D tilt on the hero preview
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tilt = document.querySelector('[data-tilt]');
+const wrap = tilt?.parentElement;
+if (tilt && wrap && !reduced) {
+  wrap.addEventListener('pointermove', (e) => {
+    const rect = wrap.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    tilt.style.transform = `perspective(1200px) rotateY(${px * 6}deg) rotateX(${-py * 5}deg)`;
+    tilt.style.setProperty('--glow-x', `${(px + 0.5) * 100}%`);
+    tilt.style.setProperty('--glow-y', `${(py + 0.5) * 100}%`);
+  });
+  wrap.addEventListener('pointerleave', () => {
+    tilt.style.transform = 'perspective(1200px) rotateY(0deg) rotateX(0deg)';
+  });
+}
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('[data-reveal]');
+if (revealEls.length) {
+  if (reduced || !('IntersectionObserver' in window)) {
+    revealEls.forEach((el) => el.classList.add('revealed'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach((el) => io.observe(el));
+  }
+}
+</script>
+
 <style>
   .hero {
+    position: relative;
     padding: 5.5rem 0 3.5rem;
     text-align: center;
     background:
       radial-gradient(60% 40% at 50% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent),
       var(--bg);
+    overflow: hidden;
+  }
+  .hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 1;
   }
   .hero-badge {
     display: inline-block;
@@ -189,17 +249,59 @@ import uiMockup from '../assets/ui-mockup.svg';
   .hero-preview {
     margin: 3.5rem auto 0;
     max-width: 960px;
+    perspective: 1200px;
   }
-  .hero-preview img {
+  .tilt-card {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.25s ease-out;
+    will-change: transform;
+  }
+  .tilt-card img {
     width: 100%;
     border-radius: 16px;
     border: 1px solid var(--border);
     box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.55);
+    display: block;
+  }
+  .tilt-glow {
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(320px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+      color-mix(in srgb, var(--accent) 16%, transparent), transparent 65%);
+  }
+  .tilt-card:hover .tilt-glow {
+    opacity: 1;
   }
   .hero-preview figcaption {
     font-size: 0.8rem;
     color: var(--faint);
     margin-top: 0.9rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tilt-card {
+      transform: none !important;
+    }
+  }
+  /* Scroll reveal */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  [data-reveal].revealed {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+      opacity: 1;
+      transform: none;
+    }
   }
   .steps {
     display: grid;
