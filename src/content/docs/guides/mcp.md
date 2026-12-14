@@ -1,9 +1,9 @@
 ---
 title: MCP integration
-description: How coding agents connect to Loom through MCP, and what they can do.
+description: The five Loom MCP tools, resources, and the loom_context prompt for coding agents.
 ---
 
-Loom exposes its graph to coding agents through the [Model Context Protocol](https://modelcontextprotocol.io) (MCP).
+Loom exposes its graph to coding agents through the [Model Context Protocol](https://modelcontextprotocol.io) (MCP), backed by the same single Relate store file the CLI and web UI use.
 
 ## Setup
 
@@ -13,19 +13,36 @@ Loom exposes its graph to coding agents through the [Model Context Protocol](htt
 loom setup
 ```
 
-After setup, open your MCP client's configuration and confirm the Loom entry exists. Restart or reload the client so it picks up the server.
+To (re)register by hand, or after moving a project:
 
-## What agents can do
+```bash
+loom install-mcp
+```
 
-Through Loom's MCP tools, a compatible agent can:
+After setup, open your MCP client's configuration and confirm the Loom entry exists. Restart or reload the client so it picks up the server. If tools do not appear, see [Troubleshooting: MCP client does not show Loom tools](/reference/troubleshooting/#mcp-client-does-not-show-loom-tools).
 
-- **Search the project graph** for files, symbols, and notes related to a concept.
-- **Retrieve connected context**: follow relationships from a starting point instead of relying on keyword matches alone.
-- **Remember**: save memories about decisions and findings, linked to the files or symbols they are about.
+## Tools
+
+The MCP server exposes five tools:
+
+- **`context`** — return graph context connected to a file, symbol, note, or memory. With `impact=true`, instead list the files that transitively depend on the target. Pass a `query` to also rank memories by vector similarity (hybrid retrieval).
+- **`remember`** — save a memory about a decision or finding, linked to the files/symbols/topics it is about. Accepts a `confidence` (0..1); exact and near-duplicates return the existing memory instead of storing a copy unless `force` is set.
+- **`search`** — vector search by meaning. By default over trusted memories; with `documents=true` it also searches symbols and notes in one merged ranking.
+- **`forget`** — forget a memory, append-only: the node stays in history, but retrieval stops returning it.
+- **`history`** — all memories about a file/symbol/topic, every review status, newest first.
+
+Pending (auto-captured, unreviewed) memories are hidden from `context` and `search` unless explicitly requested.
+
+## Resources and prompt
+
+- **`loom://project/summary`** — graph counts plus the most recent trusted memories; a session-start briefing.
+- **`loom://pending-review`** — auto-captured memories still awaiting human review.
+- **`loom://memory/{id}`** — one memory by id, including its review status.
+- **`loom_context` prompt** — expands a file's trusted context (graph neighbours plus approved memories; very low-confidence memories are never injected) into a message, so a fresh agent session starts warm without anyone calling tools manually.
 
 ## Compatible clients
 
-Any coding agent that supports MCP tools can use Loom. This includes popular agents that support the Model Context Protocol. The exact configuration syntax depends on the client; see your client's MCP documentation and point it at the Loom server registered by `loom setup`.
+Any coding agent that supports MCP tools can use Loom. `loom setup` / `loom install-mcp` writes the server entry into every supported client it finds (OpenCode, Claude Desktop, Cursor). The exact configuration syntax depends on the client; see your client's MCP documentation.
 
 ## Example workflow
 
@@ -33,8 +50,3 @@ Any coding agent that supports MCP tools can use Loom. This includes popular age
 2. In the next session, the agent searches the graph for the module it is changing.
 3. The agent finds a note from an earlier session explaining a design decision.
 4. The agent uses that context instead of re-deriving it, and saves a new memory about the change it made.
-
-## Needs verification
-
-- Which MCP clients are tested against Loom should be confirmed from the repository's integration docs.
-- The exact tool names exposed over MCP should be confirmed from the server's tool listing.
