@@ -1,6 +1,6 @@
 ﻿---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import uiMockup from '../assets/ui-mockup.svg';
+import realUi from '../assets/real-ui.jpg';
 ---
 <BaseLayout>
   <section class="hero">
@@ -12,23 +12,38 @@ import uiMockup from '../assets/ui-mockup.svg';
         <span>FILES · SYMBOLS · NOTES · MEMORIES</span>
         <span>INGEST → CONNECT → RETRIEVE</span>
       </div>
-      <div class="hero-main">
+      <div class="hero-main hero-main-product">
         <div class="hero-intro">
           <p class="eyebrow">CONTEXT GRAPH FOR CODING AGENTS — v0.4.0 ON PYPI.</p>
-          <h1>LOOM</h1>
-        </div>
-        <div class="intro-side">
-          <p>Give coding agents a map of your project.</p>
+          <h1>Give coding agents a map of your project.</h1>
           <p class="hero-sub">
-            Files, notes, and memories become a connected graph, so agents find related
-            context across sessions instead of starting from zero every time.
+            Files, symbols, notes, and memories become one connected graph — with imports,
+            calls, and decisions your agents can retrieve across sessions instead of
+            starting from zero every time.
           </p>
+          <div class="hero-install cmd">
+            <span class="cmd-label">install</span>
+            <code>pip install loom-context-graph</code>
+            <button class="copy-btn" data-copy aria-label="Copy install command"><span class="copy-label">Copy</span></button>
+          </div>
+          <p class="hero-note">Python 3.11+ · MIT · Local-first, works offline · <code>loom setup</code> registers MCP for your agent</p>
         </div>
       </div>
       <div class="hero-cta">
         <a class="btn btn-primary" href="/quickstart/">Get started</a>
-        <a class="btn btn-ghost" href="/introduction/">Explore the docs</a>
+        <a class="btn btn-ghost" href="#demo">See it run</a>
+        <a class="btn btn-ghost" href="https://github.com/muhammadfisabilillah/loom-memory" rel="noopener">View on GitHub</a>
       </div>
+      <div class="hero-proof" aria-label="Loom at a glance">
+        <div class="proof-item"><strong>0.929</strong><span>Recall@10 on the retrieval benchmark (MRR 0.782)</span></div>
+        <div class="proof-item"><strong>5 MCP tools</strong><span>context · remember · search · forget · history</span></div>
+        <div class="proof-item"><strong>6 languages</strong><span>Python · JavaScript · TypeScript · Go · Rust · Java</span></div>
+        <div class="proof-item"><strong>Phases 1–6 shipped</strong><span>PyPI 0.4.0 · freshness · capture &amp; review · hosted teams</span></div>
+      </div>
+      <p class="hero-works">
+        <span>WORKS WITH YOUR AGENT</span>
+        OpenCode · Claude Desktop · Cursor — and any MCP-compatible client
+      </p>
       <span class="hero-ticks" aria-hidden="true">
         <i class="long"></i><i></i><i></i><i></i><i></i><i class="long"></i><i></i><i></i><i></i><i></i><i class="long"></i>
       </span>
@@ -38,14 +53,133 @@ import uiMockup from '../assets/ui-mockup.svg';
       </div>
       <figure class="hero-preview" data-tilt-wrap>
         <div class="tilt-card" data-tilt>
-          <img src={uiMockup.src} alt="Illustrative mockup of the Loom web UI: a connected graph of files, symbols, notes, and memories with a search panel and selection summary" width="960" height="600" loading="eager" fetchpriority="high" />
+          <img src={realUi.src} alt="Screenshot of the real Loom web UI shipped with the Python package: the connected graph of project files, symbols, notes, and memories" width="1200" height="771" loading="eager" fetchpriority="high" />
           <div class="tilt-glow" aria-hidden="true"></div>
         </div>
         <figcaption>
-          <span>FIG. 01 — GRAPH VIEW / ILLUSTRATIVE</span>
-          <span>THE REAL UI SHIPS WITH THE PROJECT</span>
+          <span>FIG. 01 — THE REAL UI, SHIPPED WITH <code>loom ui</code></span>
+          <span>SCREENSHOT FROM THE PROJECT · OPEN IT WITH <code>loom ui</code></span>
         </figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section class="section" id="demo">
+    <div class="container">
+      <span class="kicker" data-reveal>Product tour</span>
+      <h2 data-reveal>Real commands. A real graph. No hand-waving.</h2>
+      <p class="lead" data-reveal>
+        This is the actual workflow from the shipped CLI — install, setup, verify, query.
+        Output below is from an example session; your file and symbol counts will differ.
+      </p>
+      <div class="demo-grid">
+        <div class="terminal" data-reveal>
+          <div class="term-bar" aria-hidden="true">
+            <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+            <span class="term-title">your-project — zsh</span>
+            <button class="term-replay" id="term-replay" type="button">↻ Replay</button>
+          </div>
+          <div class="term-body" id="term-body" aria-hidden="true"></div>
+          <noscript><pre class="term-body">$ pip install loom-context-graph
+$ loom setup
+store .loom/loom.rl
+ingested 128 files, 942 symbols, 311 imports, 17 notes, 42 mentions
+$ loom doctor
+[ok  ] everything checks out — run `loom context &lt;file&gt;` to explore
+$ loom context src/main.py
+context for src/main.py:
+  0.92  file     src/db.py  [src/main.py > IMPORTS > src/db.py]
+$ loom context src/db.py --impact
+impact of src/db.py: 26 dependent file(s)</pre></noscript>
+          <p class="sr-only">Example terminal session: pip install loom-context-graph, loom setup creates .loom/loom.rl and ingests the project, loom doctor verifies the installation, loom context shows connected context for src/main.py, and loom context src/db.py --impact lists dependent files.</p>
+        </div>
+        <div data-reveal>
+          <div class="tabs" role="tablist" aria-label="Workflows">
+            <button class="tab-btn is-active" role="tab" id="tab-solo" aria-selected="true" aria-controls="panel-solo" data-tab="solo" type="button">Solo developer</button>
+            <button class="tab-btn" role="tab" id="tab-capture" aria-selected="false" aria-controls="panel-capture" data-tab="capture" type="button" tabindex="-1">Capture &amp; review</button>
+            <button class="tab-btn" role="tab" id="tab-team" aria-selected="false" aria-controls="panel-team" data-tab="team" type="button" tabindex="-1">Team hosted</button>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-solo" aria-labelledby="tab-solo">
+            <h3>Start a session that already knows your project</h3>
+            <p>One setup ingests code and notes and registers MCP with your agent. From then on, context travels with the task — and <code>loom watch</code> keeps it fresh while you edit.</p>
+            <pre class="mini-cmd">loom setup
+loom doctor
+loom context src/main.py
+loom remember "Auth uses refresh tokens" --about src/auth.py</pre>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-capture" aria-labelledby="tab-capture" hidden>
+            <h3>Agents propose. Humans decide.</h3>
+            <p><code>loom capture</code> extracts candidate memories from transcripts or commits as <strong>pending</strong> — invisible to retrieval until you accept them. Nothing auto-captured reaches an agent unreviewed.</p>
+            <pre class="mini-cmd">loom capture --commits 20
+loom review
+loom review --accept all</pre>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-team" aria-labelledby="tab-team" hidden>
+            <h3>Same store, hosted on your terms</h3>
+            <p>Run the same server self-hosted with <code>LOOM_REQUIRE_AUTH=1</code>: per-project stores, membership, read-only share links, PR impact comments, audit and quotas. Sync from your machine explicitly:</p>
+            <pre class="mini-cmd">loom push --project &lt;hosted-project-id&gt;
+loom pull --project &lt;hosted-project-id&gt;</pre>
+          </div>
+          <div class="bench" data-reveal>
+            <div class="bench-row">
+              <span class="bench-label">Recall@10</span>
+              <span class="bench-track"><span class="bench-fill" style="--bench: 92.9%"></span></span>
+              <strong>0.929</strong>
+            </div>
+            <div class="bench-row">
+              <span class="bench-label">MRR</span>
+              <span class="bench-track"><span class="bench-fill bench-fill-2" style="--bench: 78.2%"></span></span>
+              <strong>0.782</strong>
+            </div>
+            <p class="fine-print">Retrieval benchmark over the project's evaluation queries (hybrid graph + vector ranking, confidence × recency). CI gate: Recall@10 ≥ 0.8.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="graph-demo" data-reveal>
+        <h3>Click a node — follow the relationships</h3>
+        <p class="lead graph-demo-lead">A memory about <code>db.py</code> matters to <code>ingest.py</code> because <code>ingest.py</code> imports <code>db.py</code>, even if the texts share no words. That is the difference between similar text and connected context.</p>
+        <div class="graph-demo-grid">
+          <svg class="graph-svg" viewBox="0 0 720 340" role="group" aria-label="Interactive example graph">
+            <line class="edge" data-a="main" data-b="db" x1="120" y1="170" x2="285" y2="95" />
+            <line class="edge" data-a="main" data-b="ingest" x1="120" y1="170" x2="285" y2="245" />
+            <line class="edge" data-a="ingest" data-b="db" x1="330" y1="240" x2="330" y2="115" />
+            <line class="edge" data-a="db" data-b="memory" x1="385" y1="95" x2="545" y2="85" />
+            <line class="edge" data-a="ingest" data-b="note" x1="385" y1="245" x2="545" y2="250" />
+            <line class="edge" data-a="note" data-b="memory" x1="600" y1="230" x2="600" y2="110" />
+            <g class="gnode" data-node="main" tabindex="0" role="button" aria-label="File src/main.py">
+              <rect class="node-shape" x="45" y="145" width="150" height="50" rx="10" />
+              <text x="120" y="168" text-anchor="middle">src/main.py</text>
+              <text class="node-kind" x="120" y="185" text-anchor="middle">FILE</text>
+            </g>
+            <g class="gnode" data-node="db" tabindex="0" role="button" aria-label="File src/db.py">
+              <rect class="node-shape" x="285" y="70" width="150" height="50" rx="10" />
+              <text x="360" y="93" text-anchor="middle">src/db.py</text>
+              <text class="node-kind" x="360" y="110" text-anchor="middle">FILE</text>
+            </g>
+            <g class="gnode" data-node="ingest" tabindex="0" role="button" aria-label="File src/ingest.py">
+              <rect class="node-shape" x="285" y="220" width="150" height="50" rx="10" />
+              <text x="360" y="243" text-anchor="middle">src/ingest.py</text>
+              <text class="node-kind" x="360" y="260" text-anchor="middle">FILE</text>
+            </g>
+            <g class="gnode" data-node="note" tabindex="0" role="button" aria-label="Note docs/setup.md">
+              <rect class="node-shape" x="520" y="225" width="160" height="50" rx="10" />
+              <text x="600" y="248" text-anchor="middle">docs/setup.md</text>
+              <text class="node-kind" x="600" y="265" text-anchor="middle">NOTE</text>
+            </g>
+            <g class="gnode" data-node="memory" tabindex="0" role="button" aria-label="Memory about the store location">
+              <rect class="node-shape" x="505" y="60" width="190" height="50" rx="10" />
+              <text x="600" y="83" text-anchor="middle">“store = .loom/loom.rl”</text>
+              <text class="node-kind" x="600" y="100" text-anchor="middle">MEMORY · ABOUT db.py</text>
+            </g>
+          </svg>
+          <div class="graph-detail" aria-live="polite">
+            <h4 id="gd-title">src/db.py</h4>
+            <p id="gd-body">Files import it, ingest depends on it, and a saved memory explains where the store lives. Select a node to see its connections.</p>
+            <ul id="gd-list" class="gd-list"></ul>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -264,6 +398,139 @@ if (tilt && wrap && !reduced) {
     tilt.style.transform = 'perspective(1200px) rotateY(0deg) rotateX(0deg)';
   });
 }
+
+// ---- Animated terminal (Phase B demo) ----
+const termLines = [
+  { t: 'cmd', text: 'pip install loom-context-graph' },
+  { t: 'cmd', text: 'loom setup' },
+  { t: 'out', text: 'store .loom/loom.rl' },
+  { t: 'out', text: 'ingested 128 files, 942 symbols, 311 imports, 17 notes, 42 mentions' },
+  { t: 'cmd', text: 'loom doctor' },
+  { t: 'ok', text: '[ok  ] python, deps, store and MCP registration verified' },
+  { t: 'cmd', text: 'loom context src/main.py' },
+  { t: 'out', text: 'context for src/main.py:' },
+  { t: 'out', text: '  0.92  file     src/db.py  [src/main.py > IMPORTS > src/db.py]' },
+  { t: 'out', text: '  0.88  memory  “store = .loom/loom.rl”  [via src/db.py]' },
+  { t: 'cmd', text: 'loom context src/db.py --impact' },
+  { t: 'out', text: 'impact of src/db.py: 26 dependent file(s)' },
+  { t: 'cmd', text: 'loom ui' },
+  { t: 'ok', text: 'serving the UI at http://127.0.0.1:8000' },
+];
+const termBody = document.getElementById('term-body');
+let termTimers = [];
+function clearTerm() {
+  termTimers.forEach(clearTimeout);
+  termTimers = [];
+  if (termBody) termBody.innerHTML = '';
+}
+function renderTermInstant() {
+  if (!termBody) return;
+  clearTerm();
+  for (const line of termLines) {
+    const div = document.createElement('div');
+    div.className = `term-line term-${line.t}`;
+    div.textContent = line.t === 'cmd' ? `$ ${line.text}` : line.text;
+    termBody.appendChild(div);
+  }
+}
+function playTerm() {
+  if (!termBody) return;
+  if (reduced) { renderTermInstant(); return; }
+  clearTerm();
+  let delay = 150;
+  for (const line of termLines) {
+    if (line.t === 'cmd') {
+      const div = document.createElement('div');
+      div.className = 'term-line term-cmd';
+      termBody.appendChild(div);
+      const full = `$ ${line.text}`;
+      for (let i = 1; i <= full.length; i++) {
+        const at = delay + i * 34;
+        termTimers.push(setTimeout(() => { div.textContent = full.slice(0, i); }, at));
+      }
+      delay += full.length * 34 + 420;
+    } else {
+      const div = document.createElement('div');
+      div.className = `term-line term-${line.t}`;
+      div.textContent = line.text;
+      div.style.opacity = '0';
+      termBody.appendChild(div);
+      termTimers.push(setTimeout(() => { div.style.opacity = '1'; }, delay));
+      delay += 260;
+    }
+  }
+  const caret = document.createElement('div');
+  caret.className = 'term-line term-cmd';
+  termTimers.push(setTimeout(() => { caret.innerHTML = '$ <span class="term-caret">▋</span>'; termBody.appendChild(caret); }, delay + 200));
+}
+const termEl = document.querySelector('.terminal');
+if (termBody && termEl) {
+  if (reduced || !('IntersectionObserver' in window)) {
+    renderTermInstant();
+  } else {
+    const termObs = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) { playTerm(); termObs.disconnect(); }
+    }, { threshold: 0.35 });
+    termObs.observe(termEl);
+  }
+  document.getElementById('term-replay')?.addEventListener('click', playTerm);
+}
+
+// ---- Workflow tabs ----
+const tabBtns = [...document.querySelectorAll('.tab-btn')];
+function selectTab(btn, focus = false) {
+  tabBtns.forEach((b) => {
+    const active = b === btn;
+    b.classList.toggle('is-active', active);
+    b.setAttribute('aria-selected', String(active));
+    b.tabIndex = active ? 0 : -1;
+    const panel = document.getElementById(b.getAttribute('aria-controls') ?? '');
+    if (panel) panel.hidden = !active;
+  });
+  if (focus) btn.focus();
+}
+tabBtns.forEach((btn, idx) => {
+  btn.addEventListener('click', () => selectTab(btn));
+  btn.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') selectTab(tabBtns[(idx + 1) % tabBtns.length], true);
+    if (e.key === 'ArrowLeft') selectTab(tabBtns[(idx - 1 + tabBtns.length) % tabBtns.length], true);
+  });
+});
+
+// ---- Interactive graph explorer ----
+const graphData = {
+  main: { title: 'src/main.py — FILE', body: 'The entry point. It imports the store layer and the ingestor, so both are one hop away from any question about startup.', links: ['IMPORTS → src/db.py', 'IMPORTS → src/ingest.py'] },
+  db: { title: 'src/db.py — FILE', body: 'The store layer. High fan-in: changing it affects everything above it — exactly what --impact is for.', links: ['IMPORTED BY ← src/main.py', 'IMPORTED BY ← src/ingest.py', 'ABOUT ← Memory “store = .loom/loom.rl”'] },
+  ingest: { title: 'src/ingest.py — FILE', body: 'Builds the graph from source and notes. Depends on the store layer to persist nodes and edges.', links: ['IMPORTS → src/db.py', 'MENTIONED BY ← docs/setup.md'] },
+  note: { title: 'docs/setup.md — NOTE', body: 'Project documentation. Notes become nodes too: wikilinks become LINKS_TO edges and code paths become MENTIONS.', links: ['MENTIONS → src/ingest.py', 'LINKS_TO → Memory “store = .loom/loom.rl”'] },
+  memory: { title: 'Memory — ABOUT src/db.py', body: 'A saved fact from an earlier session, linked to what it is about. Retrieval surfaces it for ingest.py through the IMPORTS edge — no shared keywords needed.', links: ['ABOUT → src/db.py', 'LINKED FROM ← docs/setup.md'] },
+};
+const gdTitle = document.getElementById('gd-title');
+const gdBody = document.getElementById('gd-body');
+const gdList = document.getElementById('gd-list');
+function selectNode(id) {
+  const data = graphData[id];
+  if (!data || !gdTitle) return;
+  gdTitle.textContent = data.title;
+  gdBody.textContent = data.body;
+  gdList.innerHTML = '';
+  for (const link of data.links) {
+    const li = document.createElement('li');
+    li.textContent = link;
+    gdList.appendChild(li);
+  }
+  document.querySelectorAll('.gnode').forEach((g) => g.classList.toggle('is-active', g.dataset.node === id));
+  document.querySelectorAll('.edge').forEach((e) => {
+    e.classList.toggle('is-active', e.dataset.a === id || e.dataset.b === id);
+  });
+}
+document.querySelectorAll('.gnode').forEach((g) => {
+  g.addEventListener('click', () => selectNode(g.dataset.node ?? ''));
+  g.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectNode(g.dataset.node ?? ''); }
+  });
+});
+selectNode('db');
 
 // Scroll reveal
 const revealEls = document.querySelectorAll('[data-reveal]');
@@ -542,6 +809,249 @@ if (revealEls.length) {
   .cta-inner h2 {
     max-width: 24ch;
     margin: 0 auto 1.75rem;
+  }
+  /* Phase A: product hero */
+  .hero-main-product {
+    grid-template-columns: 1fr;
+    max-width: 62ch;
+  }
+  .hero-main-product h1 {
+    font-family: var(--font-sans);
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    margin: 0 0 1rem;
+  }
+  .hero-install {
+    margin-top: 1.5rem;
+    max-width: 520px;
+    background: color-mix(in srgb, var(--surface-2) 80%, transparent);
+  }
+  .hero-note {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--faint);
+    margin-top: 0.7rem;
+  }
+  .hero-proof {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 2.75rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--border);
+  }
+  .proof-item strong {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    color: var(--accent-2);
+  }
+  .proof-item span {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .hero-works {
+    margin-top: 1.25rem;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  .hero-works span {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--faint);
+    margin-right: 0.75rem;
+  }
+  /* Phase B: demo */
+  .demo-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 2rem;
+    align-items: start;
+    margin-top: 2rem;
+  }
+  .terminal {
+    background: #0a0d12;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 24px 60px -30px rgb(0 0 0 / 0.6);
+  }
+  .term-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.6rem 0.9rem;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .term-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--border);
+  }
+  .term-title {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-left: 0.5rem;
+  }
+  .term-replay {
+    margin-left: auto;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 7px;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.75rem;
+    cursor: pointer;
+    font-family: var(--font-mono);
+  }
+  .term-replay:hover { border-color: var(--accent); color: var(--text); }
+  .term-body {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    line-height: 1.75;
+    padding: 1rem 1.1rem 1.2rem;
+    min-height: 330px;
+    color: #a9b7d0;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .term-cmd { color: #e6ebf4; }
+  .term-cmd::before { content: '$ '; color: var(--accent-2); }
+  .term-body .term-cmd::before { content: ''; }
+  .term-ok { color: var(--accent-2); }
+  .term-caret { color: var(--accent-2); animation: termblink 1s steps(1) infinite; }
+  @keyframes termblink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .term-caret { animation: none; } }
+  .tabs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .tab-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 0.45rem 1rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--font-sans);
+  }
+  .tab-btn.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0c0f14;
+  }
+  .tab-panel h3 { margin-top: 0.25rem; }
+  .tab-panel p { color: var(--muted); font-size: 0.98rem; }
+  .mini-cmd {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    white-space: pre-wrap;
+    color: var(--text);
+  }
+  .bench { margin-top: 1.75rem; }
+  .bench-row {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin: 0.55rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+  }
+  .bench-label { min-width: 7ch; color: var(--muted); }
+  .bench-track {
+    flex: 1;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    display: block;
+  }
+  .bench-fill {
+    display: block;
+    height: 100%;
+    width: var(--bench);
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1.1s ease;
+  }
+  .bench-fill-2 { background: var(--accent-2); }
+  [data-reveal].revealed .bench-fill { transform: scaleX(1); }
+  .graph-demo {
+    margin-top: 3rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+  }
+  .graph-demo-lead { font-size: 1rem; }
+  .graph-demo-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    margin-top: 1rem;
+  }
+  .graph-svg { width: 100%; height: auto; }
+  .graph-svg .edge {
+    stroke: var(--border);
+    stroke-width: 1.5;
+    transition: stroke 0.25s ease, stroke-width 0.25s ease;
+  }
+  .graph-svg .edge.is-active { stroke: var(--accent-2); stroke-width: 3; }
+  .gnode { cursor: pointer; outline: none; }
+  .gnode .node-shape {
+    fill: var(--surface-2);
+    stroke: var(--border);
+    transition: stroke 0.2s ease;
+  }
+  .gnode:hover .node-shape, .gnode:focus-visible .node-shape { stroke: var(--accent); }
+  .gnode.is-active .node-shape { stroke: var(--accent-2); stroke-width: 2; }
+  .gnode text {
+    fill: var(--text);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    pointer-events: none;
+  }
+  .gnode .node-kind { fill: var(--faint); font-size: 9px; letter-spacing: 0.08em; }
+  .graph-detail h4 {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    color: var(--accent-2);
+    margin: 0 0 0.5rem;
+  }
+  .graph-detail p { color: var(--muted); font-size: 0.95rem; margin: 0 0 0.75rem; }
+  .gd-list {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text);
+    padding-left: 1.1rem;
+    margin: 0;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  @media (max-width: 900px) {
+    .demo-grid, .graph-demo-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 800px) {
     .quickstart-grid {
