@@ -54,3 +54,4 @@ The graph answers impact questions, not just lookups. `loom context <file> --imp
 
 - [Quickstart](/quickstart/): install Loom 0.4.0, run setup, verify with `loom doctor`, connect an agent.
 - [CLI reference](/reference/cli/): every command with examples.
+- [Showcase](/showcase/): real workflows you can run today, plus the [changelog](/changelog/), [roadmap](/roadmap/), and [notes](/notes/loom-0-4-0-launch/) for where the project is heading.

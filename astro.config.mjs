@@ -45,6 +45,14 @@ export default defineConfig({
             { label: 'Roadmap', slug: 'roadmap' },
           ],
         },
+        {
+          label: 'Notes',
+          items: [
+            { label: 'Loom 0.4.0 — hosted/team mode', slug: 'notes/loom-0-4-0-launch' },
+            { label: 'Why captured memories start pending', slug: 'notes/capture-starts-pending' },
+            { label: 'Measuring retrieval instead of claiming it', slug: 'notes/measuring-retrieval' },
+          ],
+        },
       ],
     }),
   ],
