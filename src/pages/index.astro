@@ -211,64 +211,58 @@ loom pull --project &lt;hosted-project-id&gt;</pre>
   <section class="section" id="product">
     <div class="container">
       <span class="kicker" data-reveal>What you get</span>
-      <h2 data-reveal>One graph. Eight ways it helps.</h2>
-      <div class="card-grid">
-        <div class="card" data-reveal>
+      <h2 data-reveal>Your project, remembered.</h2>
+      <p class="lead" data-reveal>
+        No more re-explaining your project to a fresh agent every session.
+        Loom keeps one simple map of your code and your decisions — here is what that feels like:
+      </p>
+      <div class="benefit-grid">
+        <div class="card benefit-card" data-reveal>
           <div class="card-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7 7.5l3.5 8M17 7.5l-3.5 8M7.5 6h9"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>
           </div>
-          <h3>Connected context graph</h3>
-          <p>Files and symbols connect through <code>IMPORTS</code>, <code>CALLS</code>, <code>INHERITS</code>, <code>MENTIONS</code>, <code>ABOUT</code>, <code>LINKS_TO</code>, <code>TESTS_FOR</code>, <code>DEPENDS_ON</code>, and HTTP routes — not just matching words.</p>
+          <h3>1. Your agent knows the project first</h3>
+          <p>Before writing a line, the agent can see what connects to what — which files use each other, which notes talk about them, and the decisions made along the way.</p>
+          <p class="benefit-ask">“What relates to the auth module?” — answered from the map, not from guessing.</p>
         </div>
-        <div class="card" data-reveal>
+        <div class="card benefit-card" data-reveal style="transition-delay: 0.08s">
           <div class="card-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 3v6h-6"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
           </div>
-          <h3>Always fresh</h3>
-          <p><code>loom watch</code> ingests changes incrementally as you edit, prunes deleted files and symbols, migrates edges on renames, and can re-ingest after every commit via git hooks (<code>loom install-hooks</code>). <code>loom status</code> shows what is still pending.</p>
+          <h3>2. Decisions don't evaporate</h3>
+          <p>What a previous session figured out is saved and linked to the code it is about — so it shows up again exactly when it matters, in any later session.</p>
+          <p class="benefit-ask">“Why did we choose this store layout?” — the saved answer is one step away.</p>
         </div>
-        <div class="card" data-reveal>
+        <div class="card benefit-card" data-reveal style="transition-delay: 0.16s">
           <div class="card-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a4 4 0 0 0-4 4v1a4 4 0 0 0 0 8v1a4 4 0 0 0 8 0v-1a4 4 0 0 0 0-8V7a4 4 0 0 0-4-4z"/><path d="M8 8h8M8 16h8"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 3v6h-6"/></svg>
           </div>
-          <h3>Persistent memories, with lifecycle</h3>
-          <p>Agents save decisions and facts across sessions. Memories carry a confidence score, are deduplicated automatically, and similar-but-contradicting memories are flagged instead of silently competing.</p>
+          <h3>3. The map stays current by itself</h3>
+          <p>Edit code, rename or delete files — Loom keeps the map in step while you work. No stale ghosts, no manual re-running to remember.</p>
+          <p class="benefit-ask">“Is the graph up to date?” — <code>loom status</code> always knows.</p>
         </div>
-        <div class="card" data-reveal>
+        <div class="card benefit-card" data-reveal style="transition-delay: 0.24s">
           <div class="card-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="17" r="2.5"/><circle cx="19" cy="17" r="2.5"/><circle cx="12" cy="12" r="2"/><path d="M12 7.5V10M10 13.5 6.5 15.5M14 13.5l3.5 2"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
           </div>
-          <h3>Capture &amp; review</h3>
-          <p><code>loom capture</code> extracts candidate memories from session transcripts or commits as <strong>pending</strong>. Agents cannot use them until a human accepts them in the review queue — via the UI, CLI, or API.</p>
+          <h3>4. Change things safely</h3>
+          <p>Before you touch a foundational file, see everything that depends on it — and spot tangles like circular imports before they bite.</p>
+          <p class="benefit-ask">“What breaks if I change this?” — <code>loom context &lt;file&gt; --impact</code> answers in seconds.</p>
         </div>
-        <div class="card" data-reveal>
-          <div class="card-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          </div>
-          <h3>Semantic + graph retrieval</h3>
-          <p>Vector search spans memories, symbols, and notes (offline hashed embedder by default; local or API embedders optional). Hybrid ranking fuses graph distance with confidence × recency. Measured on the retrieval benchmark: Recall@10 = 0.929, MRR = 0.782.</p>
-        </div>
-        <div class="card" data-reveal>
-          <div class="card-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3.5"/></svg>
-          </div>
-          <h3>Impact &amp; graph health</h3>
-          <p><code>loom context &lt;file&gt; --impact</code> lists transitive dependents over <code>IMPORTS</code> + <code>CALLS</code>, and <code>loom report</code> surfaces circular imports and orphan files before they surprise you.</p>
-        </div>
-        <div class="card" data-reveal>
-          <div class="card-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg>
-          </div>
-          <h3>MCP integration</h3>
-          <p>Five MCP tools — <code>context</code>, <code>remember</code>, <code>search</code>, <code>forget</code>, <code>history</code> — plus resources (<code>loom://project/summary</code>, <code>loom://pending-review</code>) and a <code>loom_context</code> prompt that auto-injects trusted context into new sessions.</p>
-        </div>
-        <div class="card" data-reveal>
-          <div class="card-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 15.2c2.4.3 4.3 1.9 5 4.8"/></svg>
-          </div>
-          <h3>Hosted for teams (opt-in)</h3>
-          <p>Self-host the same server with auth enabled (<code>LOOM_REQUIRE_AUTH=1</code>): multi-project stores, membership, read-only share links, <code>loom push</code>/<code>loom pull</code> sync, PR impact comments, admin audit and quotas. Local mode stays the default — there is no managed cloud.</p>
-        </div>
+      </div>
+      <div class="also-strip" data-reveal>
+        <span class="also-label">Also inside</span>
+        <p>
+          <strong>Find by meaning, not just words</strong> — search understands topics, measured at Recall@10 = 0.929 ·
+          <strong>Nothing enters memory unchecked</strong> — auto-captured notes wait for a human <code>loom review</code> ·
+          <strong>Teams, when you're ready</strong> — optional self-hosted sync (<code>loom push</code> / <code>loom pull</code>), local by default ·
+          <strong>Agents plug in directly</strong> — five MCP tools, any MCP-compatible client.
+        </p>
+        <p class="fine-print">
+          Under the hood: <code>IMPORTS</code>, <code>CALLS</code>, <code>INHERITS</code>, <code>MENTIONS</code>,
+          <code>ABOUT</code>, <code>LINKS_TO</code>, <code>TESTS_FOR</code>, <code>DEPENDS_ON</code> and HTTP routes.
+          Details in the <a href="/guides/concepts/">concepts guide</a> and <a href="/showcase/">showcase</a> — or try it yourself in the <a href="/playground/">playground</a>.
+        </p>
       </div>
     </div>
   </section>
@@ -1198,9 +1192,51 @@ if (revealEls.length) {
     flex-wrap: wrap;
     margin-top: 1.75rem;
   }
+  /* What you get — simple benefit cards */
+  .benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    margin-top: 2.25rem;
+  }
+  .benefit-card { padding: 1.75rem; }
+  .benefit-card .card-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    margin-bottom: 0.35rem;
+  }
+  .benefit-card h3 { font-size: 1.25rem; margin: 0.7rem 0 0.5rem; }
+  .benefit-card p { font-size: 1rem; }
+  .benefit-ask {
+    margin-top: 1rem !important;
+    padding-top: 0.9rem;
+    border-top: 1px dashed var(--border);
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.92rem !important;
+  }
+  .benefit-ask code { font-style: normal; }
+  .also-strip {
+    margin-top: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--surface) 55%, transparent);
+    padding: 1.25rem 1.5rem;
+  }
+  .also-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .also-strip p { color: var(--muted); font-size: 0.98rem; margin: 0.6rem 0 0; }
+  .also-strip strong { color: var(--text); font-weight: 600; }
   @media (max-width: 900px) {
     .demo-grid, .graph-demo-grid { grid-template-columns: 1fr; }
     .phase-progress-wrap { flex-direction: column; align-items: stretch; }
+    .benefit-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 800px) {
     .quickstart-grid {
