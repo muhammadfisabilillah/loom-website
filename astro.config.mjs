@@ -37,6 +37,14 @@ export default defineConfig({
             { label: 'FAQ', slug: 'faq' },
           ],
         },
+        {
+          label: 'Project',
+          items: [
+            { label: 'Showcase', slug: 'showcase' },
+            { label: 'Changelog', slug: 'changelog' },
+            { label: 'Roadmap', slug: 'roadmap' },
+          ],
+        },
       ],
     }),
   ],

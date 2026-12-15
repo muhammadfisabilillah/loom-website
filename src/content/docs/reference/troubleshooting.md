@@ -3,7 +3,7 @@ title: Troubleshooting
 description: Stale graphs, missing symbols in Go/Rust/Java, pending captures, MCP registration, embedders, PATH, and UI issues.
 ---
 
-## Graph looks stale {#stale-graph}
+## Graph looks stale
 
 The graph only reflects the last ingest. Check what changed since, then refresh:
 
