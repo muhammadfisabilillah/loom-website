@@ -13,6 +13,24 @@ export default defineConfig({
       favicon: '/favicon.svg',
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/muhammadfisabilillah/loom-memory' }],
       customCss: ['./src/styles/custom.css'],
+      head: [
+        {
+          tag: 'meta',
+          attrs: { property: 'og:image', content: 'https://loom-website-ten.vercel.app/og/docs.png' },
+        },
+        {
+          tag: 'meta',
+          attrs: { name: 'twitter:card', content: 'summary_large_image' },
+        },
+        {
+          tag: 'meta',
+          attrs: { name: 'twitter:image', content: 'https://loom-website-ten.vercel.app/og/docs.png' },
+        },
+        {
+          tag: 'link',
+          attrs: { rel: 'alternate', type: 'application/rss+xml', title: 'Loom Notes', href: '/rss.xml' },
+        },
+      ],
       sidebar: [
         {
           label: 'Start here',

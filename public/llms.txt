@@ -1,0 +1,43 @@
+# Loom
+
+> Loom is an open-source local context graph for coding agents (current version 0.4.0, PyPI package `loom-context-graph`, Python 3.11+). It ingests a project's code and markdown notes into a single Relate store (`.loom/loom.rl`) and exposes connected context — imports, calls, notes, and persistent agent memories — through a CLI, a web UI (`loom ui`), an HTTP API, and an MCP server. Local-first and offline by default; hosted/team mode is optional and self-hosted (`LOOM_REQUIRE_AUTH=1`). Loom never edits code.
+
+Install and first run:
+
+```bash
+pip install loom-context-graph
+loom setup
+loom doctor
+loom context src/main.py
+```
+
+## Docs
+
+- [Introduction](https://loom-website-ten.vercel.app/introduction/): what Loom is, its one-store architecture (CLI / HTTP API / MCP), memory lifecycle, freshness, and graph health.
+- [Quickstart](https://loom-website-ten.vercel.app/quickstart/): install 0.4.0, `loom setup`, verify with `loom doctor`, optional `loom watch`, open the UI.
+- [CLI reference](https://loom-website-ten.vercel.app/reference/cli/): every command — init, setup, ingest, ui, doctor, context (--impact/--query/--json), search (--all), remember, capture, review, forget, history, watch, status, install-hooks, install-mcp, mcp, report, reembed, push, pull.
+- [Troubleshooting](https://loom-website-ten.vercel.app/reference/troubleshooting/): stale graphs, Go/Rust/Java symbols (tree-sitter extra), pending captures, MCP registration, embedder switching, PATH issues.
+- [FAQ](https://loom-website-ten.vercel.app/faq/): offline behavior, supported languages (Python, JavaScript, TypeScript, Go, Rust, Java), team hosting, upgrading.
+
+## Guides
+
+- [Concepts](https://loom-website-ten.vercel.app/guides/concepts/): nodes, relationships (IMPORTS, CALLS, INHERITS, MENTIONS, ABOUT, LINKS_TO, TESTS_FOR, DEPENDS_ON, HTTP routes), memory lifecycle, freshness, graph health.
+- [MCP integration](https://loom-website-ten.vercel.app/guides/mcp/): five MCP tools (context, remember, search, forget, history), resources `loom://project/summary` and `loom://pending-review`, and the `loom_context` session-start prompt.
+- [Web UI](https://loom-website-ten.vercel.app/guides/web-ui/): the real graph UI shipped with the Python package, run via `loom ui`.
+
+## Project
+
+- [Showcase](https://loom-website-ten.vercel.app/showcase/): real workflows runnable on 0.4.0.
+- [Changelog](https://loom-website-ten.vercel.app/changelog/): 0.4.0 (2026-12-14, hosted/team), 0.3.0 (2026-12-13, freshness/retrieval/multi-language/capture), 0.2.0 (2026-12-13, first PyPI release).
+- [Roadmap](https://loom-website-ten.vercel.app/roadmap/): Phases 1–6 shipped; Phase 7 (verticals & monetization) is up next and not yet available.
+- [Notes](https://loom-website-ten.vercel.app/notes/loom-0-4-0-launch/): release notes and design writing (also: [why captured memories start pending](https://loom-website-ten.vercel.app/notes/capture-starts-pending/), [measuring retrieval](https://loom-website-ten.vercel.app/notes/measuring-retrieval/)).
+
+## Key facts for agents
+
+- Retrieval benchmark (project evaluation suite, CI gate Recall@10 >= 0.8): Recall@10 = 0.929, MRR = 0.782.
+- Default embedder is offline hashed; semantic embedders are opt-in (`LOOM_EMBEDDER=local|api`, then `loom reembed --force`).
+- Auto-captured memories are pending and hidden from retrieval until a human accepts them (`loom review`).
+- There is no managed cloud/SaaS tier and no published VS Code extension (scaffold only). Do not claim otherwise.
+- Source code and issues: https://github.com/muhammadfisabilillah/loom-memory
+- Package: https://pypi.org/project/loom-context-graph/
+- RSS feed (Notes + releases): https://loom-website-ten.vercel.app/rss.xml
