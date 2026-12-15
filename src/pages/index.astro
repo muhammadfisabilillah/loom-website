@@ -356,16 +356,62 @@ loom pull --project &lt;hosted-project-id&gt;</pre>
       <span class="kicker" data-reveal>Status — v0.4.0</span>
       <h2 data-reveal>Shipped through Phase 6. Phase 7 is up next.</h2>
       <p class="lead" data-reveal>
-        Phase 1 Distribution (PyPI 0.4.0) ✅ · Phase 2 Always-fresh ✅ · Phase 3 Retrieval
-        quality ✅ · Phase 4 Multi-language depth ✅ · Phase 5 Agent-native capture ✅ ·
-        Phase 6 Hosted/team ✅ · Phase 7 Verticals &amp; monetization — up next, not yet
-        available.
+        Loom was built in phases, each with a definition of done — measured, not marketed.
+        Six are in the current release; the seventh is planned, not shipped.
       </p>
-      <p data-reveal>
-        <a class="text-link" href="/roadmap/">Full roadmap →</a> ·
-        <a class="text-link" href="/changelog/">Changelog →</a> ·
-        <a class="text-link" href="/showcase/">See real workflows →</a>
-      </p>
+      <div class="phase-progress-wrap" data-reveal>
+        <span class="phase-progress-label"><strong>6 of 7 phases shipped</strong> · current release v0.4.0</span>
+        <span class="bench-track phase-progress-track" aria-hidden="true"><span class="bench-fill phase-fill"></span></span>
+      </div>
+      <ol class="phase-grid">
+        <li class="phase-card" data-reveal style="transition-delay: 0s">
+          <span class="phase-num" aria-hidden="true">01</span>
+          <span class="phase-pill phase-done"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6"/></svg>Shipped · v0.2.0</span>
+          <h3>Distribution</h3>
+          <p>PyPI package <code>loom-context-graph</code>, <code>loom setup</code>, and <code>loom doctor</code> verification.</p>
+        </li>
+        <li class="phase-card" data-reveal style="transition-delay: 0.06s">
+          <span class="phase-num" aria-hidden="true">02</span>
+          <span class="phase-pill phase-done"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6"/></svg>Shipped · v0.3.0</span>
+          <h3>Always-fresh</h3>
+          <p><code>loom watch</code>, prune of deleted files, rename migration, git hooks, freshness status.</p>
+        </li>
+        <li class="phase-card" data-reveal style="transition-delay: 0.12s">
+          <span class="phase-num" aria-hidden="true">03</span>
+          <span class="phase-pill phase-done"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6"/></svg>Shipped · v0.3.0</span>
+          <h3>Retrieval quality</h3>
+          <p>Hybrid graph + vector ranking, pluggable embedders, benchmark Recall@10 = 0.929.</p>
+        </li>
+        <li class="phase-card" data-reveal style="transition-delay: 0.18s">
+          <span class="phase-num" aria-hidden="true">04</span>
+          <span class="phase-pill phase-done"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6"/></svg>Shipped · v0.3.0</span>
+          <h3>Multi-language depth</h3>
+          <p>Tree-sitter for Go/Rust/Java/JS/TS (optional), <code>CALLS</code> edges, <code>--impact</code>, <code>loom report</code>.</p>
+        </li>
+        <li class="phase-card" data-reveal style="transition-delay: 0.24s">
+          <span class="phase-num" aria-hidden="true">05</span>
+          <span class="phase-pill phase-done"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6"/></svg>Shipped · v0.3.0</span>
+          <h3>Agent-native capture</h3>
+          <p><code>loom capture</code> to pending memories, human review queue, five MCP tools.</p>
+        </li>
+        <li class="phase-card" data-reveal style="transition-delay: 0.3s">
+          <span class="phase-num" aria-hidden="true">06</span>
+          <span class="phase-pill phase-done"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6"/></svg>Shipped · v0.4.0</span>
+          <h3>Hosted / team</h3>
+          <p>Self-hosted auth, multi-project stores, share links, <code>push</code>/<code>pull</code> sync, PR impact comments.</p>
+        </li>
+        <li class="phase-card phase-next" data-reveal style="transition-delay: 0.36s">
+          <span class="phase-num" aria-hidden="true">07</span>
+          <span class="phase-pill phase-upnext">Up next · not yet available</span>
+          <h3>Verticals &amp; monetization</h3>
+          <p>Onboarding mode, decision audit, non-code ingest, paid team evaluation — planned only.</p>
+        </li>
+      </ol>
+      <div class="phase-links" data-reveal>
+        <a class="btn btn-ghost btn-sm" href="/roadmap/">Full roadmap →</a>
+        <a class="btn btn-ghost btn-sm" href="/changelog/">Changelog →</a>
+        <a class="btn btn-ghost btn-sm" href="/showcase/">See real workflows →</a>
+      </div>
     </div>
   </section>
 
@@ -1055,8 +1101,105 @@ if (revealEls.length) {
     clip: rect(0 0 0 0);
     white-space: nowrap;
   }
+  /* Status / roadmap phases */
+  .phase-progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 640px;
+    margin: 1.5rem 0 2rem;
+  }
+  .phase-progress-label {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .phase-progress-label strong { color: var(--accent-2); }
+  .phase-progress-track { height: 8px; }
+  .phase-fill {
+    width: 85.7%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  }
+  [data-reveal].revealed .phase-fill { transform: scaleX(1); }
+  .phase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .phase-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.25rem 1.35rem;
+    overflow: hidden;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .phase-card:hover {
+    transition-delay: 0s;
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--accent-2) 45%, var(--border));
+    box-shadow: 0 16px 40px -18px color-mix(in srgb, var(--accent-2) 35%, transparent);
+  }
+  .phase-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    background: var(--accent-2);
+    opacity: 0.85;
+  }
+  .phase-next { border-style: dashed; background: transparent; }
+  .phase-next::before { background: var(--warning); }
+  .phase-next:hover { border-color: color-mix(in srgb, var(--warning) 55%, var(--border)); box-shadow: 0 16px 40px -18px color-mix(in srgb, var(--warning) 30%, transparent); }
+  .phase-num {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 2rem;
+    font-weight: 700;
+    color: color-mix(in srgb, var(--faint) 35%, transparent);
+    line-height: 1;
+  }
+  .phase-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    padding: 0.28rem 0.65rem;
+    margin-bottom: 0.85rem;
+  }
+  .phase-done {
+    color: var(--accent-2);
+    border: 1px solid color-mix(in srgb, var(--accent-2) 45%, transparent);
+    background: color-mix(in srgb, var(--accent-2) 10%, transparent);
+  }
+  .phase-upnext {
+    color: var(--warning);
+    border: 1px solid color-mix(in srgb, var(--warning) 50%, transparent);
+    background: color-mix(in srgb, var(--warning) 10%, transparent);
+  }
+  .phase-card h3 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+  .phase-card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+  .phase-links {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 1.75rem;
+  }
   @media (max-width: 900px) {
     .demo-grid, .graph-demo-grid { grid-template-columns: 1fr; }
+    .phase-progress-wrap { flex-direction: column; align-items: stretch; }
   }
   @media (max-width: 800px) {
     .quickstart-grid {
