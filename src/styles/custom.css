@@ -1,11 +1,12 @@
-@import '@fontsource/space-grotesk/400.css';
-@import '@fontsource/space-grotesk/500.css';
-@import '@fontsource/space-grotesk/700.css';
+@import '@fontsource/plus-jakarta-sans/400.css';
+@import '@fontsource/plus-jakarta-sans/500.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
+@import '@fontsource/plus-jakarta-sans/800.css';
 @import '@fontsource/ibm-plex-mono/400.css';
 @import '@fontsource/ibm-plex-mono/500.css';
 
 /* Starlight theme aligned with the Loom marketing site:
-   same dark surfaces, same fonts (Space Grotesk + IBM Plex Mono),
+   same dark surfaces, same fonts (Plus Jakarta Sans + IBM Plex Mono),
    same accent palette as src/styles/global.css. */
 
 :root {
@@ -20,7 +21,7 @@
   --sl-color-accent: #7aa2f7;
   --sl-color-accent-high: #a8c6ff;
   --sl-color-accent-low: #1a2130;
-  --sl-font: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --sl-font: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --sl-font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
 }
 
@@ -44,13 +45,11 @@
   background: color-mix(in srgb, var(--sl-color-accent) 38%, transparent);
 }
 
-/* Sidebar group labels — mono, tracked-out, like the landing kickers */
+/* Sidebar group labels — friendly sans, sentence case like the landing */
 .sidebar-content .group-label {
-  font-family: var(--sl-font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-family: var(--sl-font);
+  font-size: 0.85rem;
+  font-weight: 700;
   color: var(--sl-color-text-accent);
 }
 

@@ -435,13 +435,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .pg-section { padding-top: 3.5rem; }
   .pg-h1 {
     font-family: var(--font-sans);
+    font-weight: 800;
+    letter-spacing: -0.02em;
     font-size: clamp(2rem, 5vw, 3.2rem);
     margin: 0 0 1rem;
-    background: linear-gradient(120deg, var(--text) 55%, var(--accent));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill: transparent;
-    color: transparent;
+    color: var(--text);
   }
   .pg-note { font-family: var(--font-mono); font-size: 0.82rem; color: var(--faint); }
   .pg-grid {
