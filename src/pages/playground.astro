@@ -1,0 +1,550 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Playground · Loom"
+  description="Try Loom's workflow in your browser with a simulated sample project: context, --impact, search, remember, capture and review."
+  ogImage="/og/docs.png"
+>
+  <section class="section pg-section">
+    <div class="container">
+      <span class="kicker">Playground</span>
+      <h1 class="pg-h1">Try the workflow, right here.</h1>
+      <p class="lead">
+        A simulated sample project running entirely in your browser. The commands mirror
+        the real Loom CLI — including pending capture review — but the data is fictional
+        sample data, and nothing leaves this page.
+      </p>
+      <p class="pg-note">
+        For your real project: <code>pip install loom-context-graph</code> then
+        <code>loom setup</code>.
+      </p>
+
+      <div class="pg-grid">
+        <div class="terminal pg-terminal">
+          <div class="term-bar" aria-hidden="true">
+            <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+            <span class="term-title">playground — simulated loom 0.4.0</span>
+          </div>
+          <div class="term-body pg-body" id="pg-out" aria-live="polite"></div>
+          <form class="pg-form" id="pg-form" autocomplete="off">
+            <label class="sr-only" for="pg-input">Playground command</label>
+            <span class="pg-prompt" aria-hidden="true">$</span>
+            <input
+              id="pg-input"
+              class="pg-input"
+              type="text"
+              spellcheck="false"
+              placeholder="type a command — try: loom context src/db.py --impact"
+            />
+            <button class="btn btn-primary btn-sm" type="submit">Run</button>
+          </form>
+          <div class="pg-chips" aria-label="Example commands">
+            <button type="button" class="pg-chip" data-cmd="help">help</button>
+            <button type="button" class="pg-chip" data-cmd="loom context src/main.py">loom context src/main.py</button>
+            <button type="button" class="pg-chip" data-cmd="loom context src/db.py --impact">… --impact</button>
+            <button type="button" class="pg-chip" data-cmd="loom search how does authentication work">loom search …</button>
+            <button type="button" class="pg-chip" data-cmd="loom capture --commits 3">loom capture</button>
+            <button type="button" class="pg-chip" data-cmd="loom review --accept all">loom review --accept all</button>
+            <button type="button" class="pg-chip" data-cmd="loom status">loom status</button>
+            <button type="button" class="pg-chip" data-cmd="clear">clear</button>
+          </div>
+        </div>
+
+        <aside class="pg-side">
+          <div class="pg-panel">
+            <h3>Sample project graph</h3>
+            <p class="pg-side-note">Click a node to run <code>loom context</code> on it.</p>
+            <svg class="graph-svg pg-svg" viewBox="0 0 720 360" role="group" aria-label="Sample project graph (simulated)">
+              <line class="edge" data-a="main" data-b="db" x1="140" y1="180" x2="300" y2="110" />
+              <line class="edge" data-a="main" data-b="ingest" x1="140" y1="180" x2="300" y2="255" />
+              <line class="edge" data-a="ingest" data-b="db" x1="350" y1="235" x2="350" y2="140" />
+              <line class="edge" data-a="auth" data-b="db" x1="505" y1="105" x2="425" y2="110" />
+              <line class="edge" data-a="testdb" data-b="db" x1="505" y1="190" x2="425" y2="140" />
+              <line class="edge" data-a="ingest" data-b="note" x1="425" y1="255" x2="500" y2="285" />
+              <line class="edge" data-a="db" data-b="memstore" x1="420" y1="95" x2="540" y2="60" />
+              <line class="edge" data-a="auth" data-b="memauth" x1="575" y1="120" x2="600" y2="160" />
+              <g class="gnode" data-node="main" tabindex="0" role="button" aria-label="Run context for src/main.py"><rect class="node-shape" x="55" y="155" width="165" height="50" rx="10" /><text x="137" y="178" text-anchor="middle">src/main.py</text><text class="node-kind" x="137" y="195" text-anchor="middle">FILE</text></g>
+              <g class="gnode" data-node="db" tabindex="0" role="button" aria-label="Run context for src/db.py"><rect class="node-shape" x="300" y="85" width="150" height="50" rx="10" /><text x="375" y="108" text-anchor="middle">src/db.py</text><text class="node-kind" x="375" y="125" text-anchor="middle">FILE</text></g>
+              <g class="gnode" data-node="ingest" tabindex="0" role="button" aria-label="Run context for src/ingest.py"><rect class="node-shape" x="300" y="230" width="150" height="50" rx="10" /><text x="375" y="253" text-anchor="middle">src/ingest.py</text><text class="node-kind" x="375" y="270" text-anchor="middle">FILE</text></g>
+              <g class="gnode" data-node="auth" tabindex="0" role="button" aria-label="Run context for src/auth.py"><rect class="node-shape" x="505" y="80" width="150" height="50" rx="10" /><text x="580" y="103" text-anchor="middle">src/auth.py</text><text class="node-kind" x="580" y="120" text-anchor="middle">FILE</text></g>
+              <g class="gnode" data-node="testdb" tabindex="0" role="button" aria-label="Run context for tests/test_db.py"><rect class="node-shape" x="492" y="165" width="175" height="50" rx="10" /><text x="580" y="188" text-anchor="middle">tests/test_db.py</text><text class="node-kind" x="580" y="205" text-anchor="middle">FILE · TESTS_FOR</text></g>
+              <g class="gnode" data-node="note" tabindex="0" role="button" aria-label="Run context for docs/setup.md"><rect class="node-shape" x="500" y="262" width="160" height="50" rx="10" /><text x="580" y="285" text-anchor="middle">docs/setup.md</text><text class="node-kind" x="580" y="302" text-anchor="middle">NOTE</text></g>
+              <g class="gnode" data-node="memstore" tabindex="0" role="button" aria-label="Run context for the store memory"><rect class="node-shape" x="485" y="28" width="200" height="42" rx="10" /><text x="585" y="54" text-anchor="middle">“store = .loom/loom.rl”</text></g>
+            </svg>
+            <div class="pg-state">
+              <h4>Trusted memories</h4>
+              <ul id="pg-trusted" class="pg-list"></ul>
+              <h4>Pending review <span class="pg-pending-count" id="pg-pending-count"></span></h4>
+              <ul id="pg-pending" class="pg-list pg-list-pending"></ul>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <p class="fine-print pg-foot">
+        This playground simulates Loom's behavior with fictional sample data for learning
+        purposes. It does not run the Python package. Install the real thing:
+        <code>pip install loom-context-graph</code> · <code>loom setup</code> ·
+        <code>loom doctor</code> — see the <a href="/quickstart/">quickstart</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // ---- Simulated sample project (fictional data, real CLI shapes) ----
+  type Entity = {
+    id: string;
+    kind: string;
+    label: string;
+    text?: string;
+    edges: { to: string; rel: string }[];
+  };
+
+  const entities: Record<string, Entity> = {
+    main: { id: 'main', kind: 'file', label: 'src/main.py', edges: [
+      { to: 'db', rel: 'IMPORTS' }, { to: 'ingest', rel: 'IMPORTS' }, { to: 'auth', rel: 'IMPORTS' }] },
+    db: { id: 'db', kind: 'file', label: 'src/db.py', edges: [
+      { to: 'memstore', rel: 'ABOUT' }, { to: 'sym_connect', rel: 'DEFINES' } ] },
+    ingest: { id: 'ingest', kind: 'file', label: 'src/ingest.py', edges: [
+      { to: 'db', rel: 'IMPORTS' }, { to: 'sym_ingest', rel: 'DEFINES' }, { to: 'note', rel: 'MENTIONED_BY_INV' } ] },
+    auth: { id: 'auth', kind: 'file', label: 'src/auth.py', edges: [
+      { to: 'db', rel: 'IMPORTS' }, { to: 'memauth', rel: 'ABOUT' } ] },
+    testdb: { id: 'testdb', kind: 'file', label: 'tests/test_db.py', edges: [
+      { to: 'db', rel: 'TESTS_FOR' } ] },
+    note: { id: 'note', kind: 'note', label: 'docs/setup.md', text: 'Setup notes: run loom setup once per project; the store lives at .loom/loom.rl.', edges: [
+      { to: 'ingest', rel: 'MENTIONS' }, { to: 'memstore', rel: 'LINKS_TO' } ] },
+    sym_connect: { id: 'sym_connect', kind: 'symbol', label: 'connect_store', text: 'Function connect_store() opens the Relate store.', edges: [
+      { to: 'sym_ingest', rel: 'CALLED_BY_INV' } ] },
+    sym_ingest: { id: 'sym_ingest', kind: 'symbol', label: 'ingest_repo', text: 'Function ingest_repo() walks the repo and merges nodes.', edges: [
+      { to: 'sym_connect', rel: 'CALLS' } ] },
+    memstore: { id: 'memstore', kind: 'memory', label: '“store = .loom/loom.rl”',
+      text: 'The store lives at .loom/loom.rl, one file per project.', edges: [] },
+    memauth: { id: 'memauth', kind: 'memory', label: '“auth uses refresh tokens”',
+      text: 'Auth uses refresh tokens; access tokens live 15 minutes.', edges: [] },
+  };
+  // Fix inverse pseudo-edges into real reverse relations for traversal display
+  entities.ingest.edges = entities.ingest.edges.filter((e) => e.rel !== 'MENTIONED_BY_INV');
+  entities.sym_connect.edges = [];
+
+  let trusted = ['memstore', 'memauth'];
+  let pending: string[] = [];
+  let userMemories: Entity[] = [];
+  let memCounter = 0;
+
+  const CAPTURE_CANDIDATES: Entity[] = [
+    { id: 'cap1', kind: 'memory', label: '“ingest is idempotent — safe to re-run”',
+      text: 'Ingestion is idempotent; re-running loom ingest is safe.', edges: [{ to: 'ingest', rel: 'ABOUT' }] },
+    { id: 'cap2', kind: 'memory', label: '“tests need a temp store directory”',
+      text: 'Tests must use a temporary store directory, never the project store.', edges: [{ to: 'db', rel: 'ABOUT' }] },
+    { id: 'cap3', kind: 'memory', label: '“deploy freeze during release week”',
+      text: 'Deploy freeze during release week (from commit messages).', edges: [] },
+  ];
+
+  const byLabel = new Map<string, Entity>();
+  function allEntities(): Entity[] {
+    return [...Object.values(entities), ...userMemories, ...CAPTURE_CANDIDATES.filter((c) => trusted.includes(c.id))];
+  }
+  function findEntity(key: string): Entity | undefined {
+    for (const e of allEntities()) {
+      if (e.id === key || e.label === key) return e;
+    }
+    return undefined;
+  }
+  function neighbors(e: Entity): { to: Entity; rel: string }[] {
+    const out: { to: Entity; rel: string }[] = [];
+    const seen = new Set<string>();
+    const push = (to: Entity, rel: string) => {
+      const k = `${to.id}:${rel}`;
+      if (!seen.has(k) && to.id !== e.id) { seen.add(k); out.push({ to, rel }); }
+    };
+    for (const edge of e.edges) {
+      const t = findEntity(edge.to);
+      if (t) push(t, edge.rel);
+    }
+    for (const other of allEntities()) {
+      for (const edge of other.edges) {
+        if (edge.to === e.id) push(other, `${edge.rel}_BY`);
+      }
+    }
+    // pending memories are invisible to retrieval until accepted
+    return out.filter((n) => !(pending.includes(n.to.id) && !trusted.includes(n.to.id)));
+  }
+  function bfs(seed: Entity, maxDepth = 3) {
+    const dist = new Map<string, number>([[seed.id, 0]]);
+    const via = new Map<string, string>([[seed.id, seed.label]]);
+    const queue: string[] = [seed.id];
+    while (queue.length) {
+      const current = queue.shift()!;
+      const d = dist.get(current)!;
+      if (d >= maxDepth) continue;
+      const ce = findEntity(current)!;
+      for (const n of neighbors(ce)) {
+        if (!dist.has(n.to.id)) {
+          dist.set(n.to.id, d + 1);
+          via.set(n.to.id, `${via.get(current)} > ${n.rel} > ${n.to.label}`);
+          queue.push(n.to.id);
+        }
+      }
+    }
+    return { dist, via };
+  }
+
+  const out = document.getElementById('pg-out')!;
+  const input = document.getElementById('pg-input') as HTMLInputElement;
+  function print(text: string, cls = 'term-out') {
+    const div = document.createElement('div');
+    div.className = `term-line ${cls}`;
+    div.textContent = text;
+    out.appendChild(div);
+    out.scrollTop = out.scrollHeight;
+  }
+  function printCmd(cmd: string) { print(`$ ${cmd}`, 'term-cmd'); }
+
+  function highlight(ids: Set<string>) {
+    document.querySelectorAll('.gnode').forEach((g) => {
+      g.classList.toggle('is-active', ids.has((g as SVGGElement).dataset.node ?? ''));
+    });
+    document.querySelectorAll('.pg-svg .edge').forEach((e) => {
+      const el = e as SVGLineElement;
+      el.classList.toggle('is-active', ids.has(el.dataset.a ?? '') && ids.has(el.dataset.b ?? ''));
+    });
+  }
+  function renderState() {
+    const trustedList = document.getElementById('pg-trusted')!;
+    const pendingList = document.getElementById('pg-pending')!;
+    const pendingCount = document.getElementById('pg-pending-count')!;
+    trustedList.innerHTML = '';
+    for (const id of trusted) {
+      const e = findEntity(id);
+      if (!e) continue;
+      const li = document.createElement('li');
+      li.textContent = e.label;
+      trustedList.appendChild(li);
+    }
+    pendingList.innerHTML = '';
+    for (const id of pending) {
+      const e = CAPTURE_CANDIDATES.find((c) => c.id === id);
+      if (!e) continue;
+      const li = document.createElement('li');
+      li.textContent = e.label;
+      pendingList.appendChild(li);
+    }
+    if (pending.length === 0) pendingList.innerHTML = '<li class="pg-empty">none — run: loom capture</li>';
+    pendingCount.textContent = pending.length ? `(${pending.length})` : '';
+  }
+
+  function cmdContext(args: string[]) {
+    const impact = args.includes('--impact');
+    const key = args.find((a) => !a.startsWith('--') && a !== 'context');
+    if (!key) { print('usage: loom context <file-or-symbol> [--impact] [--query "..."]'); return; }
+    const seed = findEntity(key);
+    if (!seed) { print(`no context found for '${key}'`); return; }
+    if (impact) {
+      // reverse traversal over IMPORTS/CALLS-ish edges
+      const rev = new Map<string, { from: Entity; rel: string }[]>();
+      for (const e of allEntities()) for (const ed of e.edges) {
+        if (!rev.has(ed.to)) rev.set(ed.to, []);
+        rev.get(ed.to)!.push({ from: e, rel: ed.rel });
+      }
+      const seen = new Map<string, number>([[seed.id, 0]]);
+      const order: string[] = [];
+      const queue = [seed.id];
+      while (queue.length) {
+        const cur = queue.shift()!;
+        const d = seen.get(cur)!;
+        for (const r of rev.get(cur) ?? []) {
+          if (r.from.kind !== 'file') continue;
+          if (!seen.has(r.from.id)) { seen.set(r.from.id, d + 1); order.push(r.from.id); queue.push(r.from.id); }
+        }
+      }
+      print(`impact of ${seed.label}: ${order.length} dependent file(s)`);
+      for (const id of order) {
+        const e = findEntity(id)!;
+        print(`  depth ${seen.get(id)}  ${e.label}`);
+      }
+      highlight(new Set([seed.id, ...order]));
+      return;
+    }
+    const { dist, via } = bfs(seed, 2);
+    const rows = [...dist.entries()]
+      .filter(([id]) => id !== seed.id)
+      .sort((a, b) => a[1] - b[1])
+      .slice(0, 8);
+    if (!rows.length) { print(`no context found for '${key}'`); return; }
+    print(`context for ${seed.label}:`);
+    for (const [id, d] of rows) {
+      const e = findEntity(id)!;
+      const isPending = pending.includes(id) && !trusted.includes(id);
+      if (isPending) continue;
+      const score = Math.max(0.5, 0.95 - d * 0.12).toFixed(2);
+      print(`  ${score}  ${e.kind.padEnd(8)} ${e.label}  [${via.get(id)}]`);
+    }
+    highlight(new Set([seed.id, ...rows.map(([id]) => id)]));
+  }
+
+  function cmdSearch(args: string[]) {
+    const query = args.filter((a) => a !== 'search' && !a.startsWith('--')).join(' ').replace(/"/g, '').toLowerCase();
+    if (!query) { print('usage: loom search "<query>" [--all]'); return; }
+    const words = query.split(/\s+/).filter(Boolean);
+    const scored = allEntities()
+      .filter((e) => !pending.includes(e.id) || trusted.includes(e.id))
+      .map((e) => {
+        const hay = `${e.label} ${e.text ?? ''}`.toLowerCase();
+        const hits = words.filter((w) => hay.includes(w)).length;
+        return { e, score: hits / Math.max(1, words.length) };
+      })
+      .filter((r) => r.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 5);
+    if (!scored.length) { print(`no memories similar to '${query}'`); return; }
+    print(`memories, symbols and notes similar to '${query}':`);
+    for (const r of scored) print(`  ${r.score.toFixed(4)}  [${r.e.kind}] ${r.e.text ?? r.e.label}`);
+  }
+
+  function cmdRemember(args: string[]) {
+    const textMatch = args.join(' ').match(/"([^"]+)"/);
+    const text = textMatch ? textMatch[1] : args.filter((a) => !a.startsWith('--')).slice(1).join(' ');
+    if (!text) { print('usage: loom remember "<text>" --about <file> [--confidence 0.8]'); return; }
+    const aboutIdx = args.indexOf('--about');
+    const about = aboutIdx >= 0 ? args[aboutIdx + 1] : undefined;
+    const target = about ? findEntity(about) : undefined;
+    if (about && !target) { print(`no file found for '${about}'`); return; }
+    memCounter += 1;
+    const id = `mem-${String(memCounter).padStart(3, '0')}`;
+    const mem: Entity = {
+      id, kind: 'memory', label: `“${text}”`, text,
+      edges: target ? [{ to: target.id, rel: 'ABOUT' }] : [],
+    };
+    userMemories.push(mem);
+    trusted.push(id);
+    if (target) {
+      const t = findEntity(target.id)!;
+      t.edges.push({ to: id, rel: 'ABOUT_INV' });
+      // normalize: render as ABOUT from the memory side; keep traversal simple
+      t.edges = t.edges.filter((e) => e.rel !== 'ABOUT_INV');
+      // add reverse-listed edge via memory's own ABOUT edge (neighbors() scans reverse)
+    }
+    print(`remembered ${id} (1 nodes, 0 topics)`);
+    renderState();
+  }
+
+  function cmdCapture() {
+    const fresh = CAPTURE_CANDIDATES.filter((c) => !pending.includes(c.id) && !trusted.includes(c.id));
+    if (!fresh.length) { print('extracted 0, stored 0 pending, 3 duplicates skipped — review with: loom review'); return; }
+    for (const c of fresh) pending.push(c.id);
+    print(`extracted ${fresh.length}, stored ${fresh.length} pending, 0 duplicates skipped — review with: loom review`);
+    print('pending memories are hidden from agents until accepted.');
+    renderState();
+  }
+
+  function cmdReview(args: string[]) {
+    if (args.includes('--accept')) {
+      const acceptAll = args.includes('all');
+      const targets = acceptAll ? [...pending] : pending.filter((id) => args.includes(id));
+      if (!targets.length) { print('no pending memories to accept'); return; }
+      for (const id of targets) {
+        pending = pending.filter((p) => p !== id);
+        if (!trusted.includes(id)) trusted.push(id);
+      }
+      print(`approved: ${targets.length} ${targets.length === 1 ? 'memory' : 'memories'}`);
+      renderState();
+      return;
+    }
+    if (!pending.length) { print('no pending memories'); return; }
+    print(`pending memories (${pending.length}):`);
+    for (const id of pending) {
+      const e = CAPTURE_CANDIDATES.find((c) => c.id === id)!;
+      print(`  ${id}  [memory] ${e.text}`);
+    }
+    print('accept with: loom review --accept all');
+  }
+
+  function cmdStatus() {
+    const counts = { file: 0, symbol: 0, note: 0, memory: 0 };
+    for (const e of allEntities()) {
+      if (e.kind in counts) counts[e.kind as keyof typeof counts] += 1;
+    }
+    print(`store: .loom/loom.rl (simulated)`);
+    print(`graph: file=${counts.file}, symbol=${counts.symbol}, note=${counts.note}, memory=${counts.memory}`);
+    print('last ingest: just now · pending changes: none — graph is fresh');
+  }
+
+  function runCommand(raw: string) {
+    const cmd = raw.trim();
+    if (!cmd) return;
+    printCmd(cmd);
+    if (cmd === 'clear') { out.innerHTML = ''; return; }
+    if (cmd === 'help') {
+      print('Available simulated commands:');
+      print('  loom context <file> [--impact]');
+      print('  loom search "<query>" [--all]');
+      print('  loom remember "<text>" --about <file>');
+      print('  loom capture --commits 3');
+      print('  loom review [--accept all]');
+      print('  loom status');
+      print('  clear');
+      return;
+    }
+    const args = cmd.match(/"[^"]+"|\S+/g) ?? [];
+    const sub = args[1];
+    if (args[0] !== 'loom' || !sub) { print(`unknown command — try: help`); return; }
+    if (sub === 'context') cmdContext(args);
+    else if (sub === 'search') cmdSearch(args);
+    else if (sub === 'remember') cmdRemember(args);
+    else if (sub === 'capture') cmdCapture();
+    else if (sub === 'review') cmdReview(args);
+    else if (sub === 'status') cmdStatus();
+    else if (sub === '--help' || sub === '--version') print(sub === '--help' ? 'simulated loom 0.4.0 — commands: context search remember capture review status' : 'loom 0.4.0 (simulated)');
+    else print(`unknown command 'loom ${sub}' — try: help`);
+  }
+
+  document.getElementById('pg-form')?.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    runCommand(input.value);
+    input.value = '';
+    input.focus();
+  });
+  document.querySelectorAll('.pg-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const cmd = (chip as HTMLElement).dataset.cmd ?? '';
+      runCommand(cmd);
+      input.focus();
+    });
+  });
+  document.querySelectorAll('.gnode').forEach((g) => {
+    const go = () => {
+      const id = (g as SVGGElement).dataset.node ?? '';
+      const e = findEntity(id);
+      if (e) runCommand(`loom context ${e.label}`);
+    };
+    g.addEventListener('click', go);
+    g.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); }
+    });
+  });
+
+  renderState();
+  print('Loom playground — simulated sample project (fictional data).', 'term-out');
+  print('Type "help" or click a node on the right.');
+  runCommand('loom context src/main.py');
+</script>
+
+<style>
+  .pg-section { padding-top: 3.5rem; }
+  .pg-h1 {
+    font-family: var(--font-sans);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    margin: 0 0 1rem;
+    background: linear-gradient(120deg, var(--text) 55%, var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill: transparent;
+    color: transparent;
+  }
+  .pg-note { font-family: var(--font-mono); font-size: 0.82rem; color: var(--faint); }
+  .pg-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    margin-top: 2rem;
+  }
+  .pg-terminal { overflow: hidden; }
+  /* terminal chrome (same look as the landing demo) */
+  .terminal {
+    background: #0a0d12;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 24px 60px -30px rgb(0 0 0 / 0.6);
+  }
+  .term-bar {
+    display: flex; align-items: center; gap: 0.45rem;
+    padding: 0.6rem 0.9rem; background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .term-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
+  .term-title { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); margin-left: 0.5rem; }
+  .term-body {
+    font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.75;
+    padding: 1rem 1.1rem 1.2rem; color: #a9b7d0;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .term-cmd { color: #e6ebf4; }
+  .term-ok { color: var(--accent-2); }
+  .term-out { color: #a9b7d0; }
+  .pg-body { min-height: 320px; max-height: 420px; overflow-y: auto; }
+  .pg-form {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 0.9rem;
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+  .pg-prompt { font-family: var(--font-mono); color: var(--accent-2); font-weight: 700; }
+  .pg-input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    color: var(--text);
+  }
+  .pg-input::placeholder { color: var(--faint); }
+  .pg-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding: 0.7rem 0.9rem 0.9rem;
+    background: var(--surface-2);
+    border-top: 1px solid var(--border);
+  }
+  .pg-chip {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.3rem 0.7rem;
+    cursor: pointer;
+  }
+  .pg-chip:hover { border-color: var(--accent); color: var(--text); }
+  .pg-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+  }
+  .pg-panel h3 { margin: 0 0 0.3rem; }
+  .pg-side-note { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.75rem; }
+  .pg-svg { width: 100%; height: auto; }
+  .pg-svg .edge { stroke: var(--border); stroke-width: 1.5; transition: stroke 0.2s ease, stroke-width 0.2s ease; }
+  .pg-svg .edge.is-active { stroke: var(--accent-2); stroke-width: 3; }
+  .pg-svg .gnode { cursor: pointer; outline: none; }
+  .pg-svg .gnode .node-shape { fill: var(--surface-2); stroke: var(--border); transition: stroke 0.2s ease; }
+  .pg-svg .gnode:hover .node-shape, .pg-svg .gnode:focus-visible .node-shape { stroke: var(--accent); }
+  .pg-svg .gnode.is-active .node-shape { stroke: var(--accent-2); stroke-width: 2; }
+  .pg-svg .gnode text { fill: var(--text); font-family: var(--font-mono); font-size: 13px; pointer-events: none; }
+  .pg-svg .gnode .node-kind { fill: var(--faint); font-size: 9px; letter-spacing: 0.08em; }
+  .pg-state h4 {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 1.1rem 0 0.4rem;
+  }
+  .pg-pending-count { color: var(--warning); }
+  .pg-list { margin: 0; padding-left: 1.1rem; font-size: 0.88rem; color: var(--text); }
+  .pg-list-pending li { color: var(--muted); }
+  .pg-empty { color: var(--faint); font-family: var(--font-mono); font-size: 0.8rem; list-style: none; margin-left: -1.1rem; }
+  .pg-foot { margin-top: 1.5rem; max-width: 72ch; }
+  @media (max-width: 900px) {
+    .pg-grid { grid-template-columns: 1fr; }
+  }
+</style>

@@ -11,6 +11,8 @@ loom doctor
 loom context src/main.py
 ```
 
+- [Playground](https://loom-website-ten.vercel.app/playground/): browser-based simulation of the Loom workflow (context, --impact, search, remember, capture, review) over fictional sample data. Not the real package — install `loom-context-graph` for real projects.
+
 ## Docs
 
 - [Introduction](https://loom-website-ten.vercel.app/introduction/): what Loom is, its one-store architecture (CLI / HTTP API / MCP), memory lifecycle, freshness, and graph health.
