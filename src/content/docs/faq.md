@@ -1,6 +1,6 @@
 ---
 title: FAQ
-description: Offline behavior, languages, code editing, memory review, team hosting, and upgrading to 0.4.0.
+description: Offline behavior, languages, code editing, memory review, team hosting, and upgrading to 0.4.4.
 ---
 
 ## When is Loom useful?
@@ -24,7 +24,7 @@ Source ingestion covers **Python, JavaScript, TypeScript, Go, Rust, and Java**. 
 pip install loom-context-graph[treesitter]
 ```
 
-Without that extra, a regex fallback still produces symbols and imports for Go/Rust/Java/JS/TS. Markdown notes are ingested in every case.
+Without that extra, a regex fallback still produces symbols and imports for Go/Rust/Java/JS/TS. Markdown notes are ingested in every case, and non-code text ingests too: `.txt`/`.eml` directly, `.pdf` with the optional `[pdf]` extra.
 
 ## Does Loom replace my coding agent, or edit my code?
 
@@ -39,7 +39,7 @@ No. `loom capture` extracts candidate memories from transcripts or commit messag
 Two opt-in ways, on top of the local default:
 
 - **Hosted mode (self-hosted):** run the same server with `LOOM_REQUIRE_AUTH=1` on infrastructure you control. Users sign in, each project gets its own store, and membership roles (owner/admin/member) decide who can read and write. Read-only share links expose the graph, an admin audit log and per-user/project quotas are built in, and an optional GitHub webhook posts PR impact comments when enabled (`LOOM_GITHUB_COMMENT=1`). There is no managed cloud or paid SaaS tier.
-- **Explicit sync:** from a local checkout, `loom push --project <hosted-project-id>` uploads the store and `loom pull --project <hosted-project-id>` downloads it (keeping the previous copy as a `.bak`).
+- **Explicit sync:** from a local checkout, `loom push --project <hosted-project-id>` uploads the store and `loom pull --project <hosted-project-id>` downloads it (keeping the previous copy as a `.bak`). GitHub and GitLab webhooks can post impact comments on PRs/MRs and ingest their titles, bodies, and review comments as **pending** memories for review (`capture:github-pr` / `capture:github-issue` / `capture:gitlab-mr` / `capture:gitlab-issue`).
 
 ## How do I update from an older version?
 
@@ -47,7 +47,7 @@ Two opt-in ways, on top of the local default:
 pip install -U loom-context-graph
 ```
 
-Existing stores remain compatible: older `.rl` files open with the new version, and the vector index for a new embedder/dimension is created fresh on the next ingest or `loom reembed --force`. Run `loom doctor` afterwards to verify the installation.
+Existing stores remain compatible: older `.rl` files open with the new version, and the vector index for a new embedder/dimension is created fresh on the next ingest or `loom reembed --force`. Run `loom doctor` afterwards to verify the installation. If you want doctor to also check PyPI for a newer release, opt in with `LOOM_CHECK_UPDATES=1 loom doctor` — it is silent unless enabled.
 
 ## Where is my data stored?
 

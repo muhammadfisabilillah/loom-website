@@ -1,6 +1,6 @@
 ---
 title: MCP integration
-description: The five Loom MCP tools, resources, and the loom_context prompt for coding agents.
+description: The six Loom MCP tools (including ask), resources, and the loom_context prompt for coding agents.
 ---
 
 Loom exposes its graph to coding agents through the [Model Context Protocol](https://modelcontextprotocol.io) (MCP), backed by the same single Relate store file the CLI and web UI use.
@@ -23,13 +23,14 @@ After setup, open your MCP client's configuration and confirm the Loom entry exi
 
 ## Tools
 
-The MCP server exposes five tools:
+The MCP server exposes six tools:
 
 - **`context`** — return graph context connected to a file, symbol, note, or memory. With `impact=true`, instead list the files that transitively depend on the target. Pass a `query` to also rank memories by vector similarity (hybrid retrieval).
 - **`remember`** — save a memory about a decision or finding, linked to the files/symbols/topics it is about. Accepts a `confidence` (0..1); exact and near-duplicates return the existing memory instead of storing a copy unless `force` is set.
 - **`search`** — vector search by meaning. By default over trusted memories; with `documents=true` it also searches symbols and notes in one merged ranking.
 - **`forget`** — forget a memory, append-only: the node stays in history, but retrieval stops returning it.
 - **`history`** — all memories about a file/symbol/topic, every review status, newest first.
+- **`ask`** — answer a question from the graph (onboarding-style), with mandatory citations as graph paths; no LLM is involved, the answer is assembled from retrieved graph context. The CLI equivalent is `loom ask`, which also opens an interactive prompt when given no question.
 
 Pending (auto-captured, unreviewed) memories are hidden from `context` and `search` unless explicitly requested.
 

@@ -44,7 +44,7 @@ export async function GET() {
   <channel>
     <title>Loom — Notes</title>
     <link>${SITE}/</link>
-    <description>Release notes and design writing from the Loom project (context graph for coding agents, loom-context-graph 0.4.0).</description>
+    <description>Release notes and design writing from the Loom project (context graph for coding agents, loom-context-graph 0.4.4).</description>
     <language>en</language>
     <atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml" />
 ${items}

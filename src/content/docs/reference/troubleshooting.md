@@ -44,6 +44,20 @@ Vector search quality depends on the active embedder. The default `hash` embedde
 2. Recompute all embeddings: `loom reembed --force`
 3. Existing stores stay valid — the vector index is rebuilt at the new embedder's dimension.
 
+## `loom --version` fails / "the following arguments are required: command"
+
+A different PyPI package also named `loom` can shadow Loom's `loom` command — or an old editable install can be in front of it on your PATH. That foreign binary has a different CLI, so `loom --version` errors with `the following arguments are required: command` instead of printing the version.
+
+1. Remove the foreign package and reinstall Loom properly:
+
+   ```bash
+   pip uninstall loom
+   pip install --force-reinstall loom-context-graph
+   ```
+
+2. Verify which binary your shell resolves (Windows PowerShell/cmd: `where loom`; macOS/Linux: `which loom`). It should point into the environment where `loom-context-graph` is installed, not another package.
+3. Confirm: `loom --version` should print `loom 0.4.4`, then run `loom doctor` — its `name-collision` check now detects exactly this shadowing.
+
 ## `loom: command not found`
 
 The CLI is not on your PATH.
@@ -51,6 +65,7 @@ The CLI is not on your PATH.
 1. Confirm the install ran: `pip show loom-context-graph`
 2. Check that Python's script directory is on your PATH. On Windows this is typically `%APPDATA%\Python\Scripts` or the `Scripts` folder of your Python install.
 3. Reinstall with `pip install loom-context-graph` and reopen your terminal.
+4. If `loom` runs but prints wrong output or errors like `the following arguments are required: command`, see the name-collision entry above.
 
 ## Setup fails or the store looks empty
 

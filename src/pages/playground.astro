@@ -24,7 +24,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="terminal pg-terminal">
           <div class="term-bar" aria-hidden="true">
             <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
-            <span class="term-title">playground — simulated loom 0.4.0</span>
+            <span class="term-title">playground — simulated loom 0.4.4</span>
           </div>
           <div class="term-body pg-body" id="pg-out" aria-live="polite"></div>
           <form class="pg-form" id="pg-form" autocomplete="off">
@@ -396,7 +396,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     else if (sub === 'capture') cmdCapture();
     else if (sub === 'review') cmdReview(args);
     else if (sub === 'status') cmdStatus();
-    else if (sub === '--help' || sub === '--version') print(sub === '--help' ? 'simulated loom 0.4.0 — commands: context search remember capture review status' : 'loom 0.4.0 (simulated)');
+    else if (sub === '--help' || sub === '--version') print(sub === '--help' ? 'simulated loom 0.4.4 — commands: context search remember capture review status' : 'loom 0.4.4 (simulated)');
     else print(`unknown command 'loom ${sub}' — try: help`);
   }
 

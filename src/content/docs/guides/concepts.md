@@ -15,7 +15,7 @@ Node types in the graph:
 | --- | --- |
 | **File** | A source file in your project |
 | **Symbol** | A code symbol defined in a file, such as a function or class (Python, JavaScript, TypeScript, Go, Rust, Java) |
-| **Note** | A free-form markdown note attached to the project |
+| **Note** | A free-form note attached to the project (markdown, `.txt`, `.eml`, or `.pdf` with the optional `[pdf]` extra) |
 | **Topic** | A theme that groups related context |
 | **Memory** | A saved fact about the project, linked to what it is about |
 | **Route** | An HTTP endpoint exposed by a file/symbol |
@@ -58,10 +58,11 @@ The graph is kept current as code changes: `loom watch` re-ingests edits increme
 
 ## Graph health
 
-Two built-in questions:
+Three built-in questions:
 
 - **Impact** — `loom context <file> --impact` lists every file that transitively depends on a file over reverse `IMPORTS` + `CALLS` edges, with depth.
 - **Report** — `loom report` lists circular imports and orphan files.
+- **Audit** — `loom audit <file-or-symbol>` shows the decision timeline for that target (filter with `--kind decision|constraint|fact`), so "what was decided about this, and when?" is one command.
 
 ## What the graph does not model
 

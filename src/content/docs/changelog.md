@@ -1,6 +1,6 @@
 ---
 title: Changelog
-description: Loom release history — 0.4.0 (hosted/team mode), 0.3.0 (multi-language, capture, freshness), and 0.2.0 (first PyPI release).
+description: Loom release history — latest 0.4.4 (doctor update-check, GitHub/GitLab webhook ingest), 0.4.1 (ask, audit, non-code ingest), back to the first PyPI release.
 ---
 
 All notable changes to Loom, newest first. Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Upgrade any time with:
@@ -10,6 +10,47 @@ pip install -U loom-context-graph
 ```
 
 Existing stores stay compatible; `loom doctor` verifies the installation after an upgrade.
+
+## 0.4.4 — 2026-12-16
+
+### Added
+
+- Opt-in update check in `loom doctor` via `LOOM_CHECK_UPDATES=1`: compares against PyPI with a short timeout and stays silent unless enabled.
+- GitHub webhook now also ingests PR/issue content (title, body, review comments) as **pending** memories with provenance `capture:github-pr` / `capture:github-issue` (disable with `LOOM_GITHUB_INGEST=0`).
+- GitLab parity: `/api/webhooks/gitlab` endpoint (header `X-Gitlab-Token` vs `LOOM_GITLAB_WEBHOOK_TOKEN`), MR impact comments (dry-run unless `LOOM_GITLAB_COMMENT=1`), pending ingest as `capture:gitlab-mr` / `capture:gitlab-issue`, a `gitlab_repo` project field, and an off switch via `LOOM_GITLAB_INGEST=0`.
+
+### Fixed
+
+- `loom ask` anchors are cleaner: whole tokens only, no substring matches.
+
+Install: [PyPI — loom-context-graph 0.4.4](https://pypi.org/project/loom-context-graph/0.4.4/)
+
+## 0.4.3 — 2026-12-15
+
+### Added
+
+- ANSI terminal styling for human-readable CLI output (`ask`, `context`, `search`, `audit`, `doctor`, `history`). Colors appear only on a TTY and respect `NO_COLOR` and `TERM=dumb`; new global flag `--no-color` disables them, and `LOOM_FORCE_COLOR=1` forces color for previews. `--json` output and piped output are unchanged.
+
+Install: [PyPI — loom-context-graph 0.4.3](https://pypi.org/project/loom-context-graph/0.4.3/)
+
+## 0.4.2 — 2026-12-15
+
+### Fixed
+
+- Plain `loom ask` (no question) now opens the interactive `question:` prompt instead of erroring; empty input exits with a one-line usage example.
+
+Install: [PyPI — loom-context-graph 0.4.2](https://pypi.org/project/loom-context-graph/0.4.2/)
+
+## 0.4.1 — 2026-12-15 · Phase 7 technical
+
+### Added
+
+- `loom ask` — onboarding-style questions answered from the graph with mandatory citations as graph paths, no LLM involved. Also shipped as the **sixth MCP tool**, `ask`.
+- `loom audit` — decision timeline per file/symbol, filterable with `--kind decision|constraint|fact`.
+- Non-code ingest for `.txt` and `.eml`, plus `.pdf` via the optional `[pdf]` extra (pypdf).
+- `loom doctor` gains `name-collision`, `package`, and `loom-command` checks.
+
+Install: [PyPI — loom-context-graph 0.4.1](https://pypi.org/project/loom-context-graph/0.4.1/)
 
 ## 0.4.0 — 2026-12-14 · Phase 6: hosted/team mode
 

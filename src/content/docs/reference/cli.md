@@ -1,6 +1,6 @@
 ---
 title: CLI reference
-description: Every Loom 0.4.0 command with its main flags. Package loom-context-graph, command loom.
+description: Every Loom 0.4.4 command with its main flags. Package loom-context-graph, command loom.
 ---
 
 The Loom CLI is the `loom` command, installed with `pip install loom-context-graph` (Python 3.11+).
@@ -9,11 +9,14 @@ Global options, placed before the subcommand:
 
 ```bash
 loom --store PATH <command>   # use a specific Relate store file
-loom --version                # print the installed Loom version
+loom --version                # print the installed Loom version (e.g. loom 0.4.4)
+loom --no-color <command>     # disable ANSI colors in human-readable output
 loom <command> --help         # exact flags for your installed version
 ```
 
 By default, `loom` finds the store via `--store`, then the `LOOM_STORE` environment variable, then the nearest `.loom/loom.rl` walking up from the current directory.
+
+Human-readable output (`ask`, `context`, `search`, `audit`, `doctor`, `history`) uses ANSI styling only when attached to a terminal. Colors honor `NO_COLOR` and `TERM=dumb`; set `LOOM_FORCE_COLOR=1` to force colors for previews. `--json` output and piped output are never colored.
 
 ## Project setup
 
@@ -39,14 +42,19 @@ loom setup path/to/project --project my-app
 
 Verify Python version, dependencies, store/graph state, MCP registration, and the `loom` command. Every problem prints its fix. Add `--json` for machine-readable output; the exit code is non-zero if any check fails.
 
+Doctor also includes checks named `name-collision` (a foreign PyPI package called `loom` shadowing this CLI), `package`, and `loom-command`. Optionally enable an update check against PyPI (short timeout, silent when not configured):
+
 ```bash
 loom doctor
 loom doctor --json
+LOOM_CHECK_UPDATES=1 loom doctor
 ```
+
+On Windows PowerShell, set it in-session first: `$env:LOOM_CHECK_UPDATES="1"; loom doctor`.
 
 ### loom ingest
 
-Ingest (or re-ingest) code and notes from a folder. Incremental and reconciling: deleted files/notes and stale symbols are pruned, renames migrate their edges.
+Ingest (or re-ingest) code and notes from a folder. Non-code text ingests too: `.txt` and `.eml` are supported directly, and `.pdf` with the optional extra (`pip install loom-context-graph[pdf]`, pulling in pypdf). Incremental and reconciling: deleted files/notes and stale symbols are pruned, renames migrate their edges.
 
 ```bash
 loom ingest .
@@ -84,6 +92,28 @@ Vector (semantic) search over memories. Add `--all` to span symbols and notes as
 loom search "where is the web server"
 loom search "authentication" --all
 loom search "authentication" --limit 10 --json
+```
+
+### loom ask
+
+Answer a question from the graph — onboarding-style "ask the codebase" without an LLM. The answer is built from graph context and every answer carries mandatory citations as graph paths (the route through nodes that supports it). The question is an optional single argument: keep a multi-word question as one quoted argument. With no argument, `loom ask` opens an interactive `question:` prompt instead of erroring; empty input exits and prints a one-line usage example.
+
+```bash
+loom ask "What is connected to src/main.py?"
+loom ask "Why does ingest.py import db.py?" --limit 10
+loom ask            # interactive prompt ("question:"), Ctrl-C/empty to exit
+loom ask "How does auth work?" --depth 2 --json
+```
+
+Main flags: `--limit`, `--depth`, `--json`.
+
+### loom audit
+
+Show the decision timeline for a file or symbol: memories about that target, in order, so you can audit what was decided about it and when. Filter by memory kind with `--kind decision|constraint|fact`.
+
+```bash
+loom audit src/auth.py
+loom audit loom/db.py --kind decision
 ```
 
 ### loom report
@@ -201,7 +231,7 @@ loom ui --port 9000 --no-open
 
 ### loom mcp
 
-Run the MCP server over stdio for coding agents. Exposes five tools (`context`, `remember`, `search`, `forget`, `history`), the resources `loom://project/summary` and `loom://pending-review`, and the `loom_context` prompt for session-start context injection.
+Run the MCP server over stdio for coding agents. Exposes six tools (`context`, `remember`, `search`, `forget`, `history`, `ask`), the resources `loom://project/summary` and `loom://pending-review`, and the `loom_context` prompt for session-start context injection.
 
 ```bash
 loom mcp

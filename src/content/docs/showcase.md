@@ -3,7 +3,7 @@ title: Showcase
 description: Real Loom workflows you can run today — session-start context, impact analysis, capture-and-review, freshness, team sync, and graph health.
 ---
 
-No testimonials, no invented logos — just workflows that run on the shipped 0.4.0 CLI, MCP server, and web UI. Each one links to the docs that implement it.
+No testimonials, no invented logos — just workflows that run on the shipped 0.4.4 CLI, MCP server, and web UI. Each one links to the docs that implement it.
 
 ## 1. A fresh agent session that starts warm
 

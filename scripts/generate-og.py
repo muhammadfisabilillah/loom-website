@@ -101,7 +101,7 @@ def render(slug: str, eyebrow: str, title: str, subtitle: str) -> None:
 
     draw.text((84, H - 110), "LOOM", font=f_foot, fill=TEXT)
     draw.text((84 + draw.textlength("LOOM  ", font=f_foot), H - 110),
-              "v0.4.0 · loom-context-graph · local-first", font=f_foot, fill=MUTED)
+              "v0.4.4 · loom-context-graph · local-first", font=f_foot, fill=MUTED)
 
     OUT.mkdir(parents=True, exist_ok=True)
     img.save(OUT / f"{slug}.png", optimize=True)
@@ -120,16 +120,16 @@ PAGES = [
      "pip install loom-context-graph · loom setup · loom doctor"),
     ("cli", "CLI reference",
      "Every loom command",
-     "Verified against Loom 0.4.0 — flags, examples, team sync."),
+     "Verified against Loom 0.4.4 — flags, examples, team sync."),
     ("changelog", "Changelog",
      "Release history",
-     "0.4.0 · 0.3.0 · 0.2.0 — phases, dates and PyPI links."),
+     "0.4.4 · 0.4.1 · 0.4.0 — phases, dates and PyPI links."),
     ("roadmap", "Roadmap",
-     "Phases 1–6 shipped",
-     "Phase 7 (verticals & monetization) is up next — not yet available."),
+     "Phases 1–7 shipped",
+     "Phase 8 (ecosystem) is planned — not yet available."),
     ("showcase", "Showcase",
      "Real workflows, no testimonials",
-     "Commands you can run today on the shipped 0.4.0 CLI."),
+     "Commands you can run today on the shipped 0.4.4 CLI."),
 ]
 
 if __name__ == "__main__":

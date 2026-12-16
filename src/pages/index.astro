@@ -14,7 +14,7 @@ import realUi from '../assets/real-ui.jpg';
       </div>
       <div class="hero-main hero-main-product">
         <div class="hero-intro">
-          <p class="eyebrow">CONTEXT GRAPH FOR CODING AGENTS — v0.4.0 ON PYPI.</p>
+          <p class="eyebrow">CONTEXT GRAPH FOR CODING AGENTS — v0.4.4 ON PYPI.</p>
           <h1>Give coding agents a map of your project.</h1>
           <p class="hero-sub">
             Files, symbols, notes, and memories become one connected graph — with imports,
@@ -36,9 +36,9 @@ import realUi from '../assets/real-ui.jpg';
       </div>
       <div class="hero-proof" aria-label="Loom at a glance">
         <div class="proof-item"><strong>0.929</strong><span>Recall@10 on the retrieval benchmark (MRR 0.782)</span></div>
-        <div class="proof-item"><strong>5 MCP tools</strong><span>context · remember · search · forget · history</span></div>
+        <div class="proof-item"><strong>6 MCP tools</strong><span>context · remember · search · forget · history · ask</span></div>
         <div class="proof-item"><strong>6 languages</strong><span>Python · JavaScript · TypeScript · Go · Rust · Java</span></div>
-        <div class="proof-item"><strong>Phases 1–6 shipped</strong><span>PyPI 0.4.0 · freshness · capture &amp; review · hosted teams</span></div>
+        <div class="proof-item"><strong>Phases 1–7 shipped</strong><span>PyPI 0.4.4 · freshness · capture &amp; review · hosted teams</span></div>
       </div>
       <p class="hero-works">
         <span>WORKS WITH YOUR AGENT</span>
@@ -256,7 +256,7 @@ loom pull --project &lt;hosted-project-id&gt;</pre>
           <strong>Find by meaning, not just words</strong> — search understands topics, measured at Recall@10 = 0.929 ·
           <strong>Nothing enters memory unchecked</strong> — auto-captured notes wait for a human <code>loom review</code> ·
           <strong>Teams, when you're ready</strong> — optional self-hosted sync (<code>loom push</code> / <code>loom pull</code>), local by default ·
-          <strong>Agents plug in directly</strong> — five MCP tools, any MCP-compatible client.
+          <strong>Agents plug in directly</strong> — six MCP tools, any MCP-compatible client.
         </p>
         <p class="fine-print">
           Under the hood: <code>IMPORTS</code>, <code>CALLS</code>, <code>INHERITS</code>, <code>MENTIONS</code>,
@@ -301,7 +301,7 @@ loom pull --project &lt;hosted-project-id&gt;</pre>
         <p class="lead" data-reveal>
           Prerequisites: Python 3.11+ and a supported project (Python, JavaScript, TypeScript,
           Go, Rust, or Java). <code>loom setup</code> creates the local store, ingests the
-          project, and registers MCP for compatible agents. Loom 0.4.0 is on PyPI as
+          project, and registers MCP for compatible agents. Loom 0.4.4 is on PyPI as
           <code>loom-context-graph</code>.
         </p>
         <p><a class="text-link" href="/quickstart/">Read the full quickstart →</a></p>
@@ -348,14 +348,14 @@ loom pull --project &lt;hosted-project-id&gt;</pre>
 
   <section class="section" id="roadmap">
     <div class="container">
-      <span class="kicker" data-reveal>Status — v0.4.0</span>
-      <h2 data-reveal>Shipped through Phase 6. Phase 7 is up next.</h2>
+      <span class="kicker" data-reveal>Status — v0.4.4</span>
+      <h2 data-reveal>Shipped through Phase 7. Phase 8 is planned.</h2>
       <p class="lead" data-reveal>
         Loom was built in phases, each with a definition of done — measured, not marketed.
-        Six are in the current release; the seventh is planned, not shipped.
+        Seven are in the current release; Phase 8 (ecosystem) is planned, not shipped.
       </p>
       <div class="phase-progress-wrap" data-reveal>
-        <span class="phase-progress-label"><strong>6 of 7 phases shipped</strong> · current release v0.4.0</span>
+        <span class="phase-progress-label"><strong>7 of 8 phases shipped</strong> · current release v0.4.4</span>
         <span class="bench-track phase-progress-track" aria-hidden="true"><span class="bench-fill phase-fill"></span></span>
       </div>
       <ol class="phase-grid">
@@ -387,7 +387,7 @@ loom pull --project &lt;hosted-project-id&gt;</pre>
           <span class="phase-num" aria-hidden="true">05</span>
           <span class="phase-pill phase-done"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6"/></svg>Shipped · v0.3.0</span>
           <h3>Agent-native capture</h3>
-          <p><code>loom capture</code> to pending memories, human review queue, five MCP tools.</p>
+          <p><code>loom capture</code> to pending memories, human review queue, six MCP tools (<code>ask</code> added in v0.4.1).</p>
         </li>
         <li class="phase-card" data-reveal style="transition-delay: 0.3s">
           <span class="phase-num" aria-hidden="true">06</span>
@@ -395,11 +395,11 @@ loom pull --project &lt;hosted-project-id&gt;</pre>
           <h3>Hosted / team</h3>
           <p>Self-hosted auth, multi-project stores, share links, <code>push</code>/<code>pull</code> sync, PR impact comments.</p>
         </li>
-        <li class="phase-card phase-next" data-reveal style="transition-delay: 0.36s">
+        <li class="phase-card" data-reveal style="transition-delay: 0.36s">
           <span class="phase-num" aria-hidden="true">07</span>
-          <span class="phase-pill phase-upnext">Up next · not yet available</span>
+          <span class="phase-pill phase-done"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6"/></svg>Shipped · v0.4.1</span>
           <h3>Verticals &amp; monetization</h3>
-          <p>Onboarding mode, decision audit, non-code ingest, paid team evaluation — planned only.</p>
+          <p><code>loom ask</code> onboarding with cited graph paths, <code>loom audit</code> decision timelines, non-code ingest (.txt/.eml/.pdf). Paid/marketplace evaluation remains planned.</p>
         </li>
       </ol>
       <div class="phase-links" data-reveal>
@@ -1113,7 +1113,7 @@ if (revealEls.length) {
   .phase-progress-label strong { color: var(--accent-2); }
   .phase-progress-track { height: 8px; }
   .phase-fill {
-    width: 85.7%;
+    width: 87.5%;
     background: linear-gradient(90deg, var(--accent), var(--accent-2));
   }
   [data-reveal].revealed .phase-fill { transform: scaleX(1); }

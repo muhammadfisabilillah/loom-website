@@ -1,6 +1,6 @@
 ﻿---
 title: Quickstart
-description: Install Loom 0.4.0, set up a project, verify with doctor, open the UI, and connect an MCP client.
+description: Install Loom 0.4.4, set up a project, verify with doctor, open the UI, and connect an MCP client.
 ---
 
 Get Loom running in your project in a few minutes.
@@ -20,7 +20,7 @@ Without that extra, a regex fallback still produces symbols and imports for thos
 
 ## 1. Install the CLI
 
-Install the `loom` command (package `loom-context-graph`, version 0.4.0):
+Install the `loom` command (package `loom-context-graph`, version 0.4.4):
 
 ```bash
 pip install loom-context-graph
@@ -54,8 +54,11 @@ Prefer to run the steps yourself? `loom init` creates only the store, then `loom
 ## 3. Verify the installation
 
 ```bash
+loom --version
 loom doctor
 ```
+
+`--version` should report `loom 0.4.4`. If it errors instead, see [Troubleshooting: `loom --version` fails](/reference/troubleshooting/#loom---version-fails--the-following-arguments-are-required-command) — a foreign `loom` package may be shadowing the command.
 
 `loom doctor` checks your Python version, dependencies, store/graph state, MCP registration, and that the `loom` command itself is healthy. Every problem it finds comes with the exact fix command.
 
@@ -73,13 +76,19 @@ Ask what context matters for a file:
 loom context src/main.py
 ```
 
+Or ask a question and get a graph-grounded answer with cited paths (no LLM — the answer is built from the graph; keep the whole question in one quoted argument):
+
+```bash
+loom ask "What is connected to src/main.py?"
+```
+
 Or explore the same graph by hand in the web UI:
 
 ```bash
 loom ui
 ```
 
-Then open the URL it prints (by default `http://127.0.0.1:8000`) in your browser. See [Web UI](/guides/web-ui/) for a tour. Remember: this graph UI is the real UI shipped with the Python package — the mockup on the [landing page](/) is illustrative only.
+Then open the URL it prints (by default `http://127.0.0.1:8000`) in your browser. See [Web UI](/guides/web-ui/) for a tour. This graph UI is the real UI shipped with the Python package — the screenshot on the [landing page](/) is taken from it.
 
 Ask your agent something relational, for example:
 

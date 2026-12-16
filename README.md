@@ -10,7 +10,7 @@ Built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.
 | --- | --- |
 | `/` | Marketing homepage: hero, how it works, features, comparison, quickstart, CTA |
 | `/introduction/` | What Loom is, what it is not, who it helps |
-| `/quickstart/` | Install 0.4.0, `loom setup`, verify with `loom doctor`, optional `loom watch`, open the UI, connect an MCP client |
+| `/quickstart/` | Install 0.4.4, `loom setup`, verify with `loom doctor`, optional `loom watch`, open the UI, connect an MCP client |
 | `/reference/cli/` | Verified CLI commands and examples |
 | `/guides/web-ui/` | Graph, search, selection summary, saved memories |
 | `/guides/mcp/` | How coding agents connect and what they can do |
@@ -57,6 +57,6 @@ public/            favicon.svg
 
 ## Notes
 
-- All claims about Loom follow the loom-memory repository (README, CHANGELOG, and the CLI in `loom/cli.py`) for version 0.4.0 (`loom-context-graph` on PyPI). Package install command: `pip install loom-context-graph`.
+- All claims about Loom follow the loom-memory repository (README, CHANGELOG, and the CLI in `loom/cli.py`) for version 0.4.4 (`loom-context-graph` on PyPI). Package install command: `pip install loom-context-graph`.
 - Fonts: Space Grotesk and IBM Plex Mono via Fontsource (open source, bundled locally).
 - Animations respect `prefers-reduced-motion`.

@@ -1,6 +1,6 @@
 ﻿---
 title: Introduction
-description: What Loom 0.4.0 is, how one Relate store serves CLI, HTTP API, and MCP, and what it is not.
+description: What Loom 0.4.4 is, how one Relate store serves CLI, HTTP API, and MCP, and what it is not.
 ---
 
 Loom is an open-source **context graph for coding agents**. It connects the parts of your project: files, code symbols, notes, topics, and saved memories. Instead of matching keywords, agents and humans can follow relationships to find context that belongs together.
@@ -20,7 +20,8 @@ Because there is one store per project, a memory saved by an agent is immediatel
 - **Ingests your project** into a graph with `loom setup`: a project-local store built from your source files and markdown notes.
 - **Connects context**: files link to the symbols they define and call, the notes that mention them, and the topics they belong to — across Python, JavaScript, TypeScript, Go, Rust, and Java.
 - **Remembers across sessions**: save memories about decisions and findings, linked to what they are about.
-- **Serves agents over MCP**: `loom setup` registers Loom as an MCP server with five tools (`context`, `remember`, `search`, `forget`, `history`), so compatible coding agents can search, remember, and retrieve context through tools.
+- **Serves agents over MCP**: `loom setup` registers Loom as an MCP server with six tools (`context`, `remember`, `search`, `forget`, `history`, `ask`), so compatible coding agents can search, remember, and retrieve context through tools.
+- **Answers and audits, grounded in the graph**: `loom ask` answers codebase questions from graph context with mandatory path citations (no LLM involved), and `loom audit` shows the decision timeline for a file or symbol.
 - **Shows the graph visually**: a web UI lets you explore nodes, edges, and paths directly.
 
 ## Concepts worth knowing early
@@ -52,6 +53,6 @@ The graph answers impact questions, not just lookups. `loom context <file> --imp
 
 ## Next steps
 
-- [Quickstart](/quickstart/): install Loom 0.4.0, run setup, verify with `loom doctor`, connect an agent.
+- [Quickstart](/quickstart/): install Loom 0.4.4, run setup, verify with `loom doctor`, connect an agent.
 - [CLI reference](/reference/cli/): every command with examples.
 - [Showcase](/showcase/): real workflows you can run today, plus the [changelog](/changelog/), [roadmap](/roadmap/), and [notes](/notes/loom-0-4-0-launch/) for where the project is heading.
